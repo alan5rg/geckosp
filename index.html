@@ -327,6 +327,15 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
 .side-toggle{top:10px;right:10px;}
 .log-toggle{bottom:37px;right:10px;}
 .info-toggle{bottom:37px;left:10px;}
+/* Integro el Foco del Mouse over + Foco del Tab identicos by chaman for B6A[2111C]*/
+.toggle-avionic:focus-visible,
+.toggle-avionic:hover {
+  background: rgba(var(--gecko-rgb), 0.3);
+  border-color: var(--gecko);
+  color: #FFF;
+  box-shadow: 0 0 10px rgba(var(--gecko-rgb), 0.6);
+  outline: none;
+}  
 /* La fix Geckónica para no perder la Mamushka, log e info en redimensionamientos: encapsular las reglas dentro de orientation: landscape. */
 /* Las clases hide-side, hide-log y hide-info SOLO existen en landscape. En portrait no tienen efecto. */
 @media (orientation: landscape){    
@@ -419,9 +428,9 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
       <div id="bar"></div>
       <div id="vhold"></div>
       <div id="geckoTime"></div>      
-      <button id="btnToggleSide" class="toggle-btn side-toggle" title="Toggle Mamushka Navigation System Logic Drive" onclick="toggleSidebar()">[|·|]</button>
-      <button id="btnToggleLog" class="toggle-btn log-toggle" title="Toggle Log Geckónico" onclick="toggleLog()">[|=|]</button>
-      <button id="btnToggleInfo" class="toggle-btn info-toggle" title="Toggle Info Geckónica" onclick="toggleInfo()">[|i|]</button>   
+      <button id="btnToggleSide" class="toggle-btn side-toggle toggle-avionic" title="Toggle Mamushka Navigation System Logic Drive" onclick="toggleSidebar()">[|·|]</button>
+      <button id="btnToggleLog" class="toggle-btn log-toggle toggle-avionic" title="Toggle Log Geckónico" onclick="toggleLog()">[|=|]</button>
+      <button id="btnToggleInfo" class="toggle-btn info-toggle toggle-avionic" title="Toggle Info Geckónica" onclick="toggleInfo()">[|i|]</button>   
     </div>    
     <div id="info">
       <span id="status">🦎 Seleccioná un canal del árbol</span>
