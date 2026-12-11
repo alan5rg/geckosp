@@ -214,7 +214,7 @@ active LO TOMA COMO "EN EL CLICK"
 .tab-headers, .geckhromatic-tab-headers{display:flex;border-bottom:1px solid #222;background:#050505}
 .tab-btn, .geckhromatic-tab-btn{flex:1;padding:7px;background:none;border:none;color:var(--gecko);font-family:inherit;font-size:0.75em;cursor:pointer;opacity:0.6;transition:all 0.2s;}
 .tab-btn.active, .geckhromatic-tab-btn.active{opacity:1;background:#0f0f0f;font-weight:bold;border-top:2px solid var(--gecko)}
-.tab-content, .geckhromatic-tab-content{display:none; padding:0px 10px 8px 10px} /* With CHaman Spaces COntrol*/
+.tab-content, .geckhromatic-tab-content{display:none; padding:3px 10px 8px 10px} /* With CHaman Spaces COntrol*/
 .tab-content.active, .geckhromatic-tab-content.active{display:block}
 /* NOva Fix spaces */
 #tab-panelc{padding:0}
@@ -560,7 +560,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
       <div id="tab-adminl" class="tab-content">
         <!-- PANEL ADMINISTRAR LISTAS [ UNDER CONSTRUCTION AFTER INVARIANTS & 250K OFFSET!!! ] -->
         <div class="form-group">
-          <label for="editListSelect">GeckoGuía:</label>
+          <label for="editListSelect" style="margin-top: 3px;">GeckoGuía:</label>
           <select id="editListSelect" onchange="onAdminListasSelectChange()">
             <!-- Solo 👤 GeckoGuías Personalizadas / Compilado del Chaman... -->
             <!-- Se rellena agnósticamente por ruta[0] === "GeckoGuías Personalizadas" -->
@@ -579,7 +579,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
       <div id="tab-config" class="tab-content">
         <div class="form-group">          
           <!-- SHOW/HIDE GECKOTIME OVERLAY -->
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">            
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:3px">            
             <label style="display:flex;align-items:center;gap:8px;cursor:pointer;background:#111">
               🦎⏱️ GeckoTime (Overlay):
               <input type="checkbox" id="chkGeckoTime" checked 
@@ -714,7 +714,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
       <!-- PANEL FULL BACKUP GECKO STREAMING PLUS -->
       <div id="tab-backup" class="tab-content">
         <!-- 6. IMPORTAR / EXPORTAR -->
-        <div class="row" style="margin-top:10px">
+        <div class="row" style="margin-top:3px">
           <button onclick="exportarJSON()">[Export Full BKuP]</button>
           <button class="tester" onclick="document.getElementById('importFile').click()">[Import Full BKuP]</button>
           <input type="file" id="importFile" style="display:none" onchange="importarJSON(event)" accept=".json,.gspf,.txt">
@@ -726,7 +726,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
       </div>
       <!-- 4. PANEL HARDWARE CONTROLS // new design on v.2.9e NOva // Redesign by Llamita Encendida for v.3T -->
       <div id="tab-hardware" class="tab-content active">
-        <div id="dialPanel">
+        <div id="dialPanel" style="margin-top:3px">
           <div class="dial-group">
             <div class="dial-label">UNMUTE/VOLUME</div>
             <div class="dial" id="volDial">
