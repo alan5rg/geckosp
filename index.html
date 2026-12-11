@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
-<!--- # Gecko-Streaming-Plus.B5EZ1511Z.html # --->
+<!--- # Gecko-Streaming-Plus.B5EZ511ZZ.html # --->
 
 <!--- Una Locura Absurda de una Mente Alienada.
 El aesthetic definitivo: alienígena, orgánico, y con la rigidez de un panel de un MiG-21.
@@ -211,12 +211,14 @@ active LO TOMA COMO "EN EL CLICK"
 
 /* 3. PESTAÑAS ABAJO */
 #tabContainer{border-top:2px solid var(--gecko);background:#0f0f0f;display:flex;flex-direction:column}
-.tab-headers{display:flex;border-bottom:1px solid #222;background:#050505}
-.tab-btn{flex:1;padding:8px;background:none;border:none;color:var(--gecko);font-family:inherit;font-size:0.75em;cursor:pointer;opacity:0.6;transition:all 0.2s;}
-.tab-btn.active{opacity:1;background:#0f0f0f;font-weight:bold;border-top:2px solid var(--gecko)}
-.tab-content{display:none;padding:10px}
-.tab-content.active{display:block}
-
+.tab-headers, .geckhromatic-tab-headers{display:flex;border-bottom:1px solid #222;background:#050505}
+.tab-btn, .geckhromatic-tab-btn{flex:1;padding:7px;background:none;border:none;color:var(--gecko);font-family:inherit;font-size:0.75em;cursor:pointer;opacity:0.6;transition:all 0.2s;}
+.tab-btn.active, .geckhromatic-tab-btn.active{opacity:1;background:#0f0f0f;font-weight:bold;border-top:2px solid var(--gecko)}
+.tab-content, .geckhromatic-tab-content{display:none; padding:0px 10px 8px 10px} /* With CHaman Spaces COntrol*/
+.tab-content.active, .geckhromatic-tab-content.active{display:block}
+/* NOva Fix spaces */
+#tab-panelc{padding:0}
+  
 /* 5. FORMULARIO ADMIN CHANNELS/LISTAS */
 .form-group{margin-bottom:6px}
 .form-group label{display:block;font-size:0.65em;opacity:0.7;margin-bottom:2px}
@@ -422,7 +424,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
   <h1><<<🦎 GECKO·STREAMING·PLUS 📡>>></h1>
   <div style="display:flex;gap:8px;align-items:center">
     <!-- CodeName: T-MNSLD:AE (TREE MAMUSHKA NAVIGATION SYSTEM LOGIC DRIVE AVIONIC EDITION) -->
-    <span>MAMUSHKA EDITION B5EZ[511Y] Geckónico · Minimalista · Eficiente ·</span>    
+    <span>MAMUSHKA EDITION B5EZ[511ZZ] Geckónico · Minimalista · Eficiente ·</span>    
     <button onclick="if(!document.fullscreenElement){document.documentElement.requestFullscreen()}else{document.exitFullscreen()}" class="full-button" title="Full TV">⛶ TV</button>       
   </div>
 </header>
@@ -585,33 +587,112 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
             </label>
           </div>
           <label style="margin-top:10px;">🦎🎨 Tema / Color Gecko (Monocromo Pro):</label>
-          <!-- SECUENCIA CHROMÁTICA ARMÓNICA (GTVSCV30 Calibrada // Invertida por el Chamán en viaje Místico) -->
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-            <!-- 5. Monocromatismo Monocromático -->
-            <button class="geckhromatic-button" onclick="setTheme('#ffffff')" style="background:#fff" title="Blanco"></button>
-            <!-- 4. Los Cálidos Incandescentes (Energía Analógica) -->
-            <button class="geckhromatic-button" onclick="setTheme('#9a9a9a')" style="background:#9a9a9a" title="Aluar"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#cdab8f')" style="background:#cdab8f" title="El Dorado"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#ffcc00')" style="background:#ffcc00" title="Amarillo"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#ffaa00')" style="background:#ffaa00" title="Ambar OSciloscopio"></button>            
-            <button class="geckhromatic-button" onclick="setTheme('#ff8800')" style="background:#ff8800" title="Naranja"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#ff3300')" style="background:#ff3300" title="Tubo Nixie / Plasma"></button>
-            <!-- 3. Los Cyberpunk Profundos (Intensidad/Poder) -->
-            <button class="geckhromatic-button" onclick="setTheme('#ff1493')" style="background:#ff1493" title="Rosa Neón Deep"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#ff00ff')" style="background:#ff00ff" title="Fuxia Cyberpunk"></button>
-            <!-- 2. Los Fríos Vibrantes (Comunicación/Futuro) -->
-            <button class="geckhromatic-button" onclick="setTheme('#aa88ff')" style="background:#aa88ff" title="Lila"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#0088ff')" style="background:#0088ff" title="Azul"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#3498db')" style="background:#3498db" title="Celeste DulceBot"></button>            
-            <button class="geckhromatic-button" onclick="setTheme('#00ffff')" style="background:#00ffff" title="Cyan"></button>
-            <!-- 1. Los Verdes Clásicos (Estabilidad) -->
-            <button class="geckhromatic-button" onclick="setTheme('#ccff00')" style="background:#ccff00" title="Fósforo Radiactivo"></button>            
-            <button class="geckhromatic-button" onclick="setTheme('#00ff00')" style="background:#00ff00" title="Matrix"></button>
-            <button class="geckhromatic-button" onclick="setTheme('#00ff88')" style="background:#00ff88" title="Gecko Original"></button>            
-            <!-- 6. Personalización Libre Albedrío Geckónico -->
-            <input type="color" id="customGecko" value="#00ff88" oninput="setTheme(this.value)" style="width:33px;height:33px;border-radius:50%;padding:0;border:2px solid #fff;background:none;cursor:pointer" title="Color libre">
+
+          <!-- GECKHROMATIC PALETTE SYSTEM -->
+          <div id="geckhromaticPalette">
+              <!-- INTERNAL PALETTE TABS -->
+              <div class="geckhromatic-tab-headers">
+                  <button class="geckhromatic-tab-btn active"
+                          onclick="switchTabPalette('mystic', this)"
+                          title="Original Geckonic Chromatic Armonic Journey">
+                      🧙 Mystic Travel
+                  </button>
+                  <button class="geckhromatic-tab-btn"
+                          onclick="switchTabPalette('ternura', this)"
+                          title="The unforgettable tenderness of Gecko">
+                      💛 Ternura
+                  </button>
+                  <button class="geckhromatic-tab-btn"
+                          onclick="switchTabPalette('pastilleros', this)"
+                          title="Pastel Candy Colours Collection — Stani Inspiration">
+                      🍬 Pasti Stani
+                  </button>
+              </div>
+
+              <!-- PALETTE CONTENTS -->              
+              <div id="palette-mystic" class="geckhromatic-tab-content active">                
+                <!-- Original Geckonic Chromatic Armonic Journey -->
+                <!-- SECUENCIA CHROMÁTICA ARMÓNICA (GTVSCV30 Calibrada // Invertida por el Chamán en viaje Místico) -->
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px">
+                  <!-- 5. Monocromatismo Monocromático -->
+                  <button class="geckhromatic-button" onclick="setTheme('#ffffff')" style="background:#fff" title="Blanco"></button>
+                  <!-- 4. Los Cálidos Incandescentes (Energía Analógica) -->
+                  <button class="geckhromatic-button" onclick="setTheme('#9a9a9a')" style="background:#9a9a9a" title="Aluar"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#cdab8f')" style="background:#cdab8f" title="El Dorado"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#ffcc00')" style="background:#ffcc00" title="Amarillo"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#ffaa00')" style="background:#ffaa00" title="Ambar OSciloscopio"></button>            
+                  <button class="geckhromatic-button" onclick="setTheme('#ff8800')" style="background:#ff8800" title="Naranja"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#ff3300')" style="background:#ff3300" title="Tubo Nixie / Plasma"></button>
+                  <!-- 3. Los Cyberpunk Profundos (Intensidad/Poder) -->
+                  <button class="geckhromatic-button" onclick="setTheme('#ff1493')" style="background:#ff1493" title="Rosa Neón Deep"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#ff00ff')" style="background:#ff00ff" title="Fuxia Cyberpunk"></button>
+                  <!-- 2. Los Fríos Vibrantes (Comunicación/Futuro) -->
+                  <button class="geckhromatic-button" onclick="setTheme('#aa88ff')" style="background:#aa88ff" title="Lila"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#0088ff')" style="background:#0088ff" title="Azul"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#3498db')" style="background:#3498db" title="Celeste DulceBot"></button>            
+                  <button class="geckhromatic-button" onclick="setTheme('#00ffff')" style="background:#00ffff" title="Cyan"></button>
+                  <!-- 1. Los Verdes Clásicos (Estabilidad) -->
+                  <button class="geckhromatic-button" onclick="setTheme('#ccff00')" style="background:#ccff00" title="Fósforo Radiactivo"></button>            
+                  <button class="geckhromatic-button" onclick="setTheme('#00ff00')" style="background:#00ff00" title="Matrix"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#00ff88')" style="background:#00ff88" title="Gecko Original"></button>            
+                  <label>or Free 🦎🎨:</label>
+                  <!-- 0. Personalización Libre Albedrío Geckónico -->
+                  <input type="color" id="customGecko" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                </div>
+              </div>
+              <div id="palette-ternura" class="geckhromatic-tab-content">
+                <!-- The unforgettable tenderness of Gecko -->
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px">
+                  <!-- 1. Acero Inolvidable -->
+                  <button class="geckhromatic-button" onclick="setTheme('#92999e')" style="background:#92999e" title="Acero Inolvidable: El Verdadero Gris Metal que las Apps no quieren que Conozcas"></button>
+                  <!-- 2. Amarillo Patito -->
+                  <button class="geckhromatic-button" onclick="setTheme('#ffda45')" style="background:#ffda45" title="Amarillo Patito: La Ternura del Patito que lleva su Morral de Señales"></button>
+                  <!-- 3. Milanesa de Ternura -->
+                  <button class="geckhromatic-button" onclick="setTheme('#d6a044')" style="background:#d6a044" title="Milanesa de Ternura: El Dorado perfecto! no es Oro es MEjor!"></button>
+                  <!-- 4. Césped Geckónico -->
+                  <button class="geckhromatic-button" onclick="setTheme('#00d957')" style="background:#00d957" title="Césped Geckónico: Un verde más intenso (Como el Pasto del Vecino)"></button>
+                  <!-- 5. Fluke -->
+                  <button class="geckhromatic-button" onclick="setTheme('#f5e500')" style="background:#f5e500" title="Fluke: El Amarillo de la carcaza del instrumental True-TeleGeckónico"></button>
+                  <!-- 6. Azul Pantallazo -->
+                  <button class="geckhromatic-button" onclick="setTheme('#0078d7')" style="background:#0078d7" title="Azul Pantallazo: Un Azul que te recuerde a Bill Puertas"></button>
+                  <!-- 7. Cielo Despejado -->
+                  <button class="geckhromatic-button" onclick="setTheme('#55c7e9')" style="background:#55c7e9" title="Cielo Despejado: Un Celeste Distinto"></button>
+                  <!-- 8. T-800 -->
+                  <button class="geckhromatic-button" onclick="setTheme('#ff3b30')" style="background:#ff3b30" title="T-800 🤖: El guiño a la IA, inspirado en Terminator 1 y su estética de diagnóstico y comandos internos"></button>
+                  <!-- 9. Naranja Berazategui -->
+                  <button class="geckhromatic-button" onclick="setTheme('#df8950')" style="background:#df8950" title="Naranja Berazategui: Mate, mañana extraña y aire de verano"></button>
+                  <!-- 10. Verde Mate Matutino -->
+                  <button class="geckhromatic-button" onclick="setTheme('#789b59')" style="background:#789b59" title="Verde Mate Matutino: El ritual geckónico de comenzar el día"></button>
+                  <label>or Free 🦎🎨:</label>
+                  <!-- 0. Personalización Libre Albedrío Geckónico -->
+                  <input type="color" id="customGecko2" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                </div>
+              </div>
+              <div id="palette-pastilleros" class="geckhromatic-tab-content">
+                <!-- Pastel Candy Colours Collection — Stani Inspiration -->
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:3px">
+                  <!-- Colores Pastilleros -->
+                  <button class="geckhromatic-button" onclick="setTheme('#f3a9c5')" style="background:#f3a9c5" title="Rosa Chicle"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#a9d9ee')" style="background:#a9d9ee" title="Celeste Pastillero"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#f5e7a3')" style="background:#f5e7a3" title="Amarillo Vainilla"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#a9d9bd')" style="background:#a9d9bd" title="Menta Dulce"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#c9b9e8')" style="background:#c9b9e8" title="Lavanda"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#f4c4a7')" style="background:#f4c4a7" title="Durazno"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#dfb5df')" style="background:#dfb5df" title="Lila Pastel"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#c9dba5')" style="background:#c9dba5" title="Pistacho"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#f1aaa5')" style="background:#f1aaa5" title="Coral Suave"></button>
+                  <button class="geckhromatic-button" onclick="setTheme('#eee0c4')" style="background:#eee0c4" title="Crema Pastel"></button>
+                  <label>or Free 🦎🎨:</label>
+                  <!-- 0. Personalización Libre Albedrío Geckónico -->
+                  <input type="color" id="customGecko3" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                </div>                  
+              </div>
+
           </div>
+          <!-- END GECKHROMATIC PALETTE SYSTEM -->
+                    
           <div style="margin-top:10px;font-size:0.65em;opacity:0.6">Un color tiñe toda la criatura. Puro monocromo pro.</div>
+          
           <!-- BANCAR AL GECKO - MODO NO INVASIVO -->
           <div style="margin-top:10px;padding:7px;border:1px dashed var(--gecko);border-radius:10px;background:rgba(var(--gecko-rgb),0.06)">
             <div style="font-size:0.6em;letter-spacing:1px;margin-bottom:10px">♥ BANCAR A 🦎 GECKO·STREAMIG·PLUS</div>
@@ -3154,8 +3235,13 @@ function setTheme(hex){
   document.documentElement.style.setProperty('--gecko', hex);
   document.documentElement.style.setProperty('--gecko-rgb', `${r},${g},${b}`);
   localStorage.setItem('gecko_theme', hex);
-  const picker = document.getElementById('customGecko');
-  if(picker) picker.value = hex;
+  //const picker = document.getElementById('customGecko');
+  //if(picker) picker.value = hex;
+  // New by NOva DulceKAli for Paletes in C2D[1112A]
+  ['customGecko', 'customGecko2', 'customGecko3'].forEach(id => {
+    const picker = document.getElementById(id);
+    if(picker) picker.value = hex;
+  });
   log(`🎨 Tema: ${hex}`);
 }
 // -- Cargar tema guardado --
@@ -3187,7 +3273,18 @@ function switchTab(tabName, btn){
   if(tabName === 'adminl'){ populateAdminListas(); }
 }
 // ------------------------------------------------------ //
+// --- Pestañas Internas de Paletas de Colores Gecko ---
+// GECKHROMATIC PALETTE NAVIGATION
+function switchTabPalette(palette, button) {
+    const container = document.getElementById('geckhromaticPalette');
+    container.querySelectorAll('.geckhromatic-tab-content').forEach(tab => tab.classList.remove('active'));
+    container.querySelectorAll('.geckhromatic-tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById('palette-' + palette).classList.add('active');
+    button.classList.add('active');
+}
+// ------------------------------------------------------ //
 
+  
 
 // ------------------ Inicialización -------------------- //
 // N7. Restauración de trayectoria al iniciar. by NOva DulceKAli
