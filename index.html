@@ -5578,7 +5578,9 @@ function setTheme(hex){
     const picker = document.getElementById(id);
     if(picker) picker.value = hex;
   });
-  log(`🎨 Tema: ${hex}`);
+  //log(`🎨 Tema: ${hex}`);
+  const name = window.event?.target?.title || 'libre 🦎';
+  log(`🎨 Geckhr-O-Matic TM Colour: ${hex} — ${name}`);
 }
 // -- GeckoSP Donations --
 function copyGecko(id){
