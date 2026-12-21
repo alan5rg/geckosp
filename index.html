@@ -870,7 +870,34 @@ active LO TOMA COMO "EN EL CLICK"
 /* ---------------------------------------------------------- */
 /* GECKHROMATIC CIRCLE BUTTONS STYLE - FOR CONFIG'S GECKOSP */
 .geckhromatic-button{width:28px;height:28px;border-radius:50%;border:2px solid #fff;cursor:pointer;}
+.geckhromatic-button:hover{transform:scale(1.1);}
+.geckhromatic-button:active{transform:scale(0.9);}
 /* Pestaña de Paletas GECKHROMATIC COLOURS incluida en .tab */
+/* ---------------------------------------------------------- */
+/* Estilo de SlideShow GECKHROMATIC COLOURS by Chaman BTOC MODS ON for C2D[2112A] */
+.ss-toggle{
+  width:28px;height:28px;border-radius:50%;
+  border:2px solid #fff;
+  background-color:#000;
+  color:var(--gecko);    
+  font-size:0.9em;    
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+.ss-toggle:hover{
+  background-color:var(--gecko);
+  color:#000;
+  transform:scale(1.1);
+}
+.ss-toggle:active, .ss-toggle.on{
+  border:3px solid #fff;  
+  background-color:var(--gecko);
+  color:#000;
+  font-weight:bold;
+  text-shadow: 0 0 2px #000;
+  box-shadow:0 0 10px rgba(var(--gecko-rgb), 0.6);
+  transform:scale(0.9);
+}  
 /* ---------------------------------------------------------- */
 /* 4. HARDWARE CONTROLS (DIALES) // Redesign by Llamita Encendida for v.3T // NZ.Fix FF by Chamán Programador */
 /* grid-template-columns: VOL | FINE | CHNL expandible | FF-TV */
@@ -1465,6 +1492,9 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
                   <label>or Free 🦎🎨:</label>
                   <!-- 0. Personalización Libre Albedrío Geckónico -->
                   <input type="color" id="customGecko" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                  <!-- SLIDESHOW -->
+                  <button class="ss-toggle" id="ssLocal" onclick="toggleSlideShow('local',this)" title="Loop local de colores">△</button>
+                  <button class="ss-toggle" id="ssMulti" onclick="toggleSlideShow('multi',this)" title="Multiverso de colores">@</button>            
                 </div>
               </div>
               
@@ -1502,6 +1532,9 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
                   <label>or Free 🦎🎨:</label>
                   <!-- 00. Personalización Libre Albedrío Geckónico 2 -->
                   <input type="color" id="customGecko2" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                  <!-- SLIDESHOW -->
+                  <button class="ss-toggle" id="ssLocal" onclick="toggleSlideShow('local',this)" title="Loop local de colores">△</button>
+                  <button class="ss-toggle" id="ssMulti" onclick="toggleSlideShow('multi',this)" title="Multiverso de colores">@</button>            
                 </div>
               </div>
               
@@ -1522,6 +1555,9 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
                   <label>or Free 🦎🎨:</label>
                   <!-- 0. Personalización Libre Albedrío Geckónico 3 -->
                   <input type="color" id="customGecko3" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                  <!-- SLIDESHOW -->
+                  <button class="ss-toggle" id="ssLocal" onclick="toggleSlideShow('local',this)" title="Loop local de colores">△</button>
+                  <button class="ss-toggle" id="ssMulti" onclick="toggleSlideShow('multi',this)" title="Multiverso de colores">@</button>            
                 </div>                  
               </div>
 
@@ -1546,6 +1582,9 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
                   <label>or Free 🦎🎨:</label>
                   <!-- 0. Personalización Libre Albedrío Geckónico 4 -->
                   <input type="color" id="customGecko4" value="#00ff88" oninput="setTheme(this.value)" style="width:28px;height:28px;border-radius:50%;padding:0;border:3px solid #fff;background:none;cursor:pointer" title="Color libre">
+                  <!-- SLIDESHOW -->
+                  <button class="ss-toggle" id="ssLocal" onclick="toggleSlideShow('local',this)" title="Loop local de colores">△</button>
+                  <button class="ss-toggle" id="ssMulti" onclick="toggleSlideShow('multi',this)" title="Multiverso de colores">@</button>            
                 </div>                  
               </div>
 
@@ -5631,6 +5670,33 @@ function setTheme(hex){
   const name = window.event?.target?.title || 'libre 🦎';
   log(`🎨 Geckhr-O-Matic TM Colour: ${hex} — ${name}`);
 }
+// ------------------------------------------------------------------ //
+// -- Geckhr-O-Matic Colour SlideShow
+function toggleSlideShow(mode, btn){
+  const isOn = btn.classList.toggle('on');
+  const other = document.getElementById(mode === 'local' ? 'ssMulti' : 'ssLocal');
+  if(isOn && other.classList.contains('on')){
+    other.classList.remove('on');
+    stopSlideShow(mode === 'local' ? 'multi' : 'local');
+  }
+  if(isOn){
+    const scope = mode === 'local'
+      ? '.geckhromatic-tab-content.active .geckhromatic-button'
+      : '.geckhromatic-tab-content .geckhromatic-button';
+    const buttons = [...document.querySelectorAll(scope)];
+    let i = 0;
+    SS[mode] = setInterval(() => {
+      buttons[i].click();
+      i = (i + 1) % buttons.length;
+    }, SS.speed);
+  } else {
+    stopSlideShow(mode);
+  }
+}   
+function stopSlideShow(mode){
+  if(SS[mode]){ clearInterval(SS[mode]); SS[mode] = null; }
+}   
+// ------------------------------------------------------------------ //  
 // -- GeckoSP Donations --
 function copyGecko(id){
   const txt = document.getElementById(id).innerText;
