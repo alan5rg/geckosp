@@ -24,7 +24,7 @@ const descartes = false; // html-css-js ≠ descartes
 const yo = "existo, luego puedo actuar sobre mí";   
 -->
 
-<!--- # Gecko-Streaming-Plus.C2D2112B.html # --->
+<!--- # Gecko-Streaming-Plus.C2D2212A.html # --->
 
 <!--- # Monkey Python Coding Circus by Alan.RG Systemas & Team Cangurera c.2026 # --->
 <!--- 🦎 We are the Kangaroo Team: --->
@@ -613,7 +613,7 @@ active LO TOMA COMO "EN EL CLICK"
 /* ----------------------------- FIN REGION DashGeckoBoard -------------------------------------- */
 
 
-/* #region 🦎GeckoSecretPlace [Solapas / Pestañas / Pestaneas / Areas] */
+/* #region 🦎GeckoSecretPlace [Solapas / Pestañas / Pestaneas] */
 /* ---------------------------------------------------------- */
 /* 3. PESTAÑAS ABAJO */
 /* ---------------------------------------------------------- */
@@ -845,7 +845,11 @@ active LO TOMA COMO "EN EL CLICK"
 /* NOva Fix spaces */
 #tab-panelc{padding:0}
 /* ---------------------------------------------------------- */
+/* #endregion */
+/* --- FIN REGION Solapas / Pestañas / Pestaneas ---- */
 
+
+/* #region 🦎GeckoSecretPlace [Areas Dentro de Solapas / Pestañas / Pestaneas] */
 /* ---------------------------------------------------------- */
 /* 5. FORMULARIO ADMIN CHANNELS/LISTAS */
 .form-group{margin-bottom:6px}
@@ -917,8 +921,23 @@ active LO TOMA COMO "EN EL CLICK"
 .dial-marker{position:absolute;width:4px;height:18px;background:var(--gecko);left:50%;top:4px;transform:translateX(-50%);border-radius:2px;box-shadow:0 0 5px var(--gecko)}
 .dial-center{position:absolute;width:10px;height:10px;background:#111;border:2px solid #333;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
 .dial-values{font-size:0.6em;opacity:0.7;margin-top:2px;text-align:center}
+/* ---------------------------------------------------------- */
+/* FINE: SINTONIA FINA */
 #fineDial{border:3px dashed #333}
 #fineDial.active{border-color:#ffaa00;box-shadow:0 0 10px rgba(255,170,0,0.3)}
+/* Mini botones de avionica del FINE: AutoTune y Clamp (Bloqueo) by Llamita Encendida for C2D[2212A] */
+.fine-wrap{position:relative;width:68px;height:68px}
+.fine-mini{
+  position:absolute;top:-13px;width:20px;height:20px;
+  border-radius:50%;
+  border:2px solid #444;  
+  background:#000;color:#ffaa00;
+  font-size:0.65em;font-weight:bold;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0}
+.fine-mini:hover{transform:scale(1.1);border:2px solid var(--gecko);}
+.fine-mini.on{background:#ffaa00;color:#000;box-shadow:0 0 10px rgba(255,170,0,0.6)}
+#btnFineBloqueo{left:-7px}
+#btnFineAutotune{right:-7px}
 /* ---------------------------------------------------------- */
 /* PLAYER & EFECTOS SINTONIA FINA */
 #playerWrap{flex:1;background:#000;display:flex;flex-direction:column;position:relative}
@@ -933,9 +952,15 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
 #status{color:#ffaa00;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ---------------------------------------------------------- */
 /* #endregion */
-/* --- FIN REGION Solapas / Pestañas / Pestaneas / Areas ---- */
+/* --- FIN REGION Areas Dentro de Solapas / Pestañas / Pestaneas ---- */
+  
 
-
+/* ------------------------------------------------------------------------------- */
+/* ------------------------------------------------------------------------------- */
+/* --------------------------- Gecko's Subsystems TM ----------------------------- */
+/* ------------------------------------------------------------------------------- */
+/* ------------------------------------------------------------------------------- */
+  
 /* #region 🦎GeckoSecretPlace [LOG] */
 /* ------------------------- LOG ---------------------------- */
 /* Log New Design by Llamita Encendida for M3EZ[2109]*/
@@ -1188,7 +1213,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
   <h1><<<🦎 GECKO·STREAMING·PLUS 📡>>></h1>
   <div style="display:flex;gap:8px;align-items:center">
     <!-- CodeName: T-MNSLD:AE (TREE MAMUSHKA NAVIGATION SYSTEM LOGIC DRIVE AVIONIC EDITION) -->
-    <span>MAMUSHKA EDITION C2D[2112B] Geckónico · Minimalista · Eficiente ·</span>    
+    <span>MAMUSHKA EDITION C2D[2212A] Geckónico · Minimalista · Eficiente ·</span>    
     <button onclick="if(!document.fullscreenElement){document.documentElement.requestFullscreen()}else{document.exitFullscreen()}" class="full-button" title="Full TV">⛶ TV</button>       
   </div>
 </header>
@@ -1635,10 +1660,20 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
             <div class="dial-values" id="volVal">🔇 CLACK MUTE</div>
           </div>
           <div class="dial-group">
-            <div class="dial-label">FINE-TUNING</div>
-            <div class="dial" id="fineDial">
+            <!--div class="dial-label">FINE-TUNING</div-->
+            <div class="dial-label">TUNING</div>
+            <!--div class="dial" id="fineDial">
               <div class="dial-marker" style="background:#ffaa00"></div>
               <div class="dial-center"></div>
+            </div-->
+            <!-- NEW CLAMP & AUTOTUNE BY LLAMITA ENCENDIDA FOR C2D[2212A]-->
+            <div class="fine-wrap">              
+              <button class="fine-mini" id="btnFineBloqueo" onclick="toggleFineBloqueo(this)" title="Bloquear sintonía fina">\</button>
+              <div class="dial" id="fineDial">
+                <div class="dial-marker" style="background:#ffaa00"></div>
+                <div class="dial-center"></div>
+              </div>
+              <button class="fine-mini" id="btnFineAutotune" onclick="toggleAutotune(this)" title="Autotune: volver solo a sintonía">A</button>              
             </div>
             <div class="dial-values" id="fineVal">■ ESTABLE</div>
           </div>
@@ -5273,7 +5308,7 @@ async function ffTV() {
   centrameCanalActivo(); // Centrado Agnostico del Salto Chamánico!!!
   clack(371, 0.09);
 }
-// -- DIAL SINTONÍA FINA (LOGARÍTMICA) --
+/* // -- DIAL SINTONÍA FINA (LOGARÍTMICA) --
 let fineValue = 0;
 let isDraggingFine = false;
 let startYFine = 0;
@@ -5371,7 +5406,141 @@ function drawNoise(intensity){
   ctx.globalAlpha = intensity;    
   ctx.drawImage(_noiseFrames[Math.random()*16|0], 0, 0, w, h);  
   ctx.globalAlpha = 1;
+}*/
+// -- DIAL SINTONÍA FINA (LOGARÍTMICA) --
+let fineValue = 0;
+let fineBloqueado = false;   // New for Clamp by Llamita Encendida for C2D[2212A]
+let _autotuneTimer = null;   // New for AutoTune by Llamita Encendida for C2D[2212A]
+let isDraggingFine = false;
+let startYFine = 0;
+const fineDial = document.getElementById('fineDial');
+fineDial.addEventListener('pointerdown', e=>{
+  if(fineBloqueado) return;  // New for Clamp by Llamita Encendida for C2D[2212A]
+  detenerAutotune();         // New for AutoTune disable when user interact by Llamita Encendida for C2D[2212A]
+  isDraggingFine = true;
+  startYFine = e.clientY;
+  fineDial.setPointerCapture(e.pointerId);
+});
+fineDial.addEventListener('pointermove', e=>{
+  if(!isDraggingFine) return;
+  const dy = startYFine - e.clientY;
+  startYFine = e.clientY;
+  applyFine(fineValue + dy);
+});
+fineDial.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  if(fineBloqueado) return;  // New for Clamp by Llamita Encendida for C2D[2212A]
+  detenerAutotune();         // New for AutoTune disable when user interact by Llamita Encendida for C2D[2212A]
+  const step = e.deltaY > 0 ? -2 : 2;  // El multiplicador '2' define la sensibilidad de la rueda. Podés subirlo o bajarlo.
+  applyFine(fineValue + step);
+});
+fineDial.addEventListener('pointerup', ()=>isDraggingFine=false);
+// Fix evento de cancelación apaga la bandera exacta by Sheminay from Generic of Aetheris
+fineDial.addEventListener('pointercancel', () => { isDraggingFine = false; });
+fineDial.addEventListener('lostpointercapture', () => { isDraggingFine = false; });
+// More Eficient Noise (only 16 aleatory frames) Ruido Blanco sin Sobrecargar Procesador by Llamita Encendida for B6EZ[1511]
+let _noiseFrames = null;
+let _noiseTimer = null;
+let _noiseDelay = 53; // 20 50fps. & 40 25fps. & 66 15fps. & 100 10fps.
+function applyFine(val){
+  fineValue = Math.max(-100, Math.min(100, val));
+  const absVal = Math.abs(fineValue);
+  const stableZone = 10;
+  let effect = 0;
+  if(absVal > stableZone){
+    const norm = (absVal - stableZone)/(100-stableZone);
+    effect = Math.pow(norm, 2);
+  }
+  const blur = effect*8;
+  const contrast = 100 + effect*60;
+  video.style.filter = `blur(${blur}px) contrast(${contrast}%)`;
+  //noiseCanvas.style.opacity = effect*0.8;
+  noiseCanvas.style.opacity = effect > 0.06 ? 1 : 0;
+  if (effect > 0.0618) {
+    drawNoise(effect);
+    if(!_noiseTimer){
+      _noiseTimer = setTimeout(() => {
+        _noiseTimer = null;
+        applyFine(fineValue);
+      }, _noiseDelay);
+    }
+  } else {
+    if(_noiseTimer){ clearTimeout(_noiseTimer); _noiseTimer = null; }
+  }
+  if(effect>0.05){
+    const speed = (1.5 / effect).toFixed(2);
+    const height = Math.floor(2 + effect * 8);
+    const anim = fineValue > 0 ? 'scanDown' : 'scanUp';
+    bar.style.height = `${height}px`;
+    bar.style.opacity = 0.3 + effect * 0.7;
+    bar.style.animation = `${anim} ${speed}s linear infinite`;
+    vhold.style.opacity = effect * 0.5;
+  } else {
+    bar.style.opacity = 0;
+    bar.style.animation = 'none';
+    vhold.style.opacity = 0;
+  }
+  const fineText = document.getElementById('fineVal');
+  if(effect<0.02) fineText.textContent = '■ ESTABLE';
+  else fineText.textContent = `DESSINT: ${Math.round(fineValue)}`;
+  fineDial.style.transform = `rotate(${fineValue*1.8}deg)`;
+  fineDial.classList.toggle('active', effect>0.05);
 }
+// Autotune mentiroso pero convincente: devuelve fineValue al 0 central
+// de a poco, por la misma puerta de applyFine(). by Llamita Encendida for C2D[2212A]
+function detenerAutotune(){
+  if(_autotuneTimer){ clearInterval(_autotuneTimer); _autotuneTimer = null; }
+  document.getElementById('btnFineAutotune')?.classList.remove('on');
+}
+function toggleAutotune(btn){
+  if(fineBloqueado) return;
+  if(_autotuneTimer){ detenerAutotune(); return; }
+  if(fineValue === 0) return;
+  btn.classList.add('on');
+  log('📡 Autosintonizandome, no me jodan!');
+  _autotuneTimer = setInterval(() => {
+    const siguiente = fineValue * 0.936;
+    if(Math.abs(siguiente) < 0.5){
+      applyFine(0);
+      detenerAutotune();
+      log('📡 Sintonía fina enganchada en 0');
+    } else {
+      applyFine(siguiente);
+    }
+  }, 50);
+}
+function toggleFineBloqueo(btn){
+  fineBloqueado = !fineBloqueado;
+  btn.classList.toggle('on', fineBloqueado);
+  if(fineBloqueado) detenerAutotune();
+  log(fineBloqueado ? '🔒 Sintonía fina bloqueada' : '🔓 Sintonía fina liberada');
+}
+function drawNoise(intensity){
+  if(!_noiseFrames){
+    _noiseFrames = [];
+    for(let f = 0; f < 16; f++){
+      const c = document.createElement('canvas');      
+      c.width = 384; c.height = 216;  //256/144 ó 384/216 ó 512/288
+      const cx = c.getContext('2d');
+      //const img = cx.createImageData(256, 144);
+      const img = cx.createImageData(384, 216);  //256/144 ó 384/216 ó 512/288
+      const buf = new Uint32Array(img.data.buffer);
+      for(let i = 0; i < buf.length; i++){
+        const v = Math.random()*255|0;
+        buf[i] = (255<<24)|(v<<16)|(v<<8)|v;
+      }
+      cx.putImageData(img, 0, 0);
+      _noiseFrames.push(c);
+    }
+  }
+  const w = video.clientWidth / 2, h = video.clientHeight / 2;
+  if(!w || !h) return;
+  if(noiseCanvas.width !== w) noiseCanvas.width = w;
+  if(noiseCanvas.height !== h) noiseCanvas.height = h;
+  ctx.globalAlpha = intensity;    
+  ctx.drawImage(_noiseFrames[Math.random()*16|0], 0, 0, w, h);  
+  ctx.globalAlpha = 1;
+}  
 // --- 4b. HARDWARE CONTROLS (AUDIO SYNTH) [PLAY COMPATIBLE] by SHEMINAY---
 let audioCtx = null;
 let lastClackTime = 0;
