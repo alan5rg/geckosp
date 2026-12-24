@@ -24,7 +24,7 @@ const descartes = false; // html-css-js ≠ descartes
 const yo = "existo, luego puedo actuar sobre mí";   
 -->
 
-<!--- # Gecko-Streaming-Plus.C2D2212A.html # --->
+<!--- # Gecko-Streaming-Plus.C2D2412A.html # --->
 
 <!--- # Monkey Python Coding Circus by Alan.RG Systemas & Team Cangurera c.2026 # --->
 <!--- 🦎 We are the Kangaroo Team: --->
@@ -1213,7 +1213,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
   <h1><<<🦎 GECKO·STREAMING·PLUS 📡>>></h1>
   <div style="display:flex;gap:8px;align-items:center">
     <!-- CodeName: T-MNSLD:AE (TREE MAMUSHKA NAVIGATION SYSTEM LOGIC DRIVE AVIONIC EDITION) -->
-    <span>MAMUSHKA EDITION C2D[2212A] Geckónico · Minimalista · Eficiente ·</span>    
+    <span>MAMUSHKA EDITION C2D[2412] Geckónico · Minimalista · Eficiente ·</span>    
     <button onclick="if(!document.fullscreenElement){document.documentElement.requestFullscreen()}else{document.exitFullscreen()}" class="full-button" title="Full TV">⛶ TV</button>       
   </div>
 </header>
@@ -1262,7 +1262,8 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
         <span id="totalSignalsCount">0</span>
       </span>
       <span style="margin-top:6px;">
-        <button id="btnDashVista" type="button">[ |Width| Showing #📡Signals ]</button>
+        <!--button id="btnDashVista" type="button">[ |Width| Showing #📡Signals ]</button-->
+        <button id="btnDashVista" type="button">[ |Width| Showing #🦎Guías   ]</button>
         <button id="btnDashConnection" type="button">[ Dash ↔ Mamushka: OFF ]</button>        
       </span>
       <div id="dashLevel1" class="dash-level1"></div>
@@ -3821,7 +3822,8 @@ async function mamushkaLogicDrive(action, target = null) {
 // ------  Representación de GeckoGuías Madre ------- //
 // -------------------------------------------------- //
 // --- Dash Vista // by Ei2 & Chaman for C2D[0812B] ---
-let dashVistaPorSenales = true;
+//let dashVistaPorSenales = true;
+let dashVistaPorSenales = false; // Nace por Guías: en tele nueva hay patitos, no señales. by Llamita Encendida for C2D[2412A]
 
 const btnDashVista = document.getElementById('btnDashVista');
 btnDashVista.addEventListener('click', () => {
@@ -5976,7 +5978,8 @@ setTimeout(async () => {
     selectAndPlay(target.type, target.listIdx, target.chIdx, null, false);
   } else if (data.favorites.length > 0) {
     // No existe memoria válida: comportamiento de fábrica.
-    selectAndPlay('fav', null, 0, null, false);
+    //selectAndPlay('fav', null, 0, null, false);
+    selectAndPlay('fav', null, 0, null, true); // Tele de estreno: el primero queda anotado como actual. by Llamita Encendida for C2D[2412A]
   }
   // 🧲 ROMPE-INERCIA GEOMÉTRICO DEL CHAMÁN PROGRAMADOR CC4EZ[1610E]: 
   // Desplazamos de prepo el scroll al fondo del contenedor para que los primeros favoritos 
