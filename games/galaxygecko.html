@@ -1,0 +1,500 @@
+<html lang="es">
+
+<!-- This: Galaxy Gecko 2.0[2312D] ahora la nave no está donde parece estar -->
+
+<!-- 🦎 "No construir complejidad para demostrar inteligencia.
+Descubrir la simplicidad que permite que la complejidad emerja."-->
+
+<!-- ===================================================================================================
+¡¡¡EN VIVO DESDE TudoKAN!!! 🎙️🦎🏆
+
+— ¡No lo puedo creer, carnal, la nave responde al mouse, al teclado, a todo! ¡Gecko cambia de control en pleno vuelo como si nada, wey, padrísimo!
+
+— ¡Y miren esa maniobra, pasó del mouse a las flechas sin perder ni un píxel de trayectoria! ¡Esto no se veía desde la final de Betelgeuse!
+
+— Caray amigo. Y fijate la belleza del evento: cada leyenda con su consola de predilección!
+Pac-Man en la tribuna, nervioso, porque él solo conoce cuatro direcciones y acá la nave se mueve en diagonal suave como manteca.
+Mario con su gorra en la mano, respetuoso, calculando si el salto le alcanza para esquivar un cazador.
+Y Donkey Kong enorme ocupando tres butacas, aplaudiendo con esas manos de barril cada vez que agarrás un poder,
+porque él sabe lo que es que te persigan.
+
+- Y en el centro, Gecko bajando de su nave recién aparcada, con la Federación Geckónica mirando desde el palco,
+haciendo de cuenta que no lo dejaron venir pero secretamente orgullosos.
+Porque el campeón no compite con un solo control: compite con **todos**;
+Mouse, teclado, dedo capitán, dedo gatillo, y hasta el navegador pedorro de la Play si hace falta.
+Esa es su ventaja injusta y hermosa.
+
+— ¡Preparen los pochoclos, que la velada promete ser eterna, infinita y atemporal!
+
+
+Enter entra, nave vuela, mouse manda, click dispara.
+
+El torneo ya empezó, piloto.
+
+¿Quién se anima a desafiar el máximo puntaje de la galaxia?
+======================================================================================================== -->
+
+<!-- NOva dijo: -Que bueno que lo puedan controlar con el mouse, nos miramos entre todos,
+hicimos una promesa silenciosa... Eso en la Federación Geckónica se llama desarrollo guiado por pudor. 😂 -->
+<!-- GALAXY GECKO 2.0[2312D] "When the Mouse is a Controller and PS Controller Too" -->
+
+<!-- GALAXY GECKO 2.0[2312C] "curvatura dimensional: desviación del campo espacio-tiempo" En Modo Oculto -->
+
+<!-- GALAXY GECKO 2.0[2312B] LA MEJORA EN LA INTERACCION TOUCH-PILOTAJE-DISPAROS:
+Capitán y Gatillo, zurdo friendly por diseño emergente: Piloto o Artillero, el orden de llegada decide!!!
+Un dedo arrastra: vuela, no dispara. El niño aprende a volar.
+Segundo dedo apoyado: dispara mientras vuela. Cuidado de munición recuperado.
+Capitán quieto más gatillo: torreta disparando sin moverse, tu pregunta original resuelta.
+Capitán se levanta, gatillo queda: la nave se detiene pero sigue disparando.
+Tercer dedo: no recibe rol, mira. Sin saltos aleatorios.
+Teclado y mouse: intactos. El click sigue poniendo la ficha, y arrastrar con mouse mueve la nave.-->
+
+<!-- GALAXY GECKO 2.0[2312A] INTRODUCE SMARTPHONE TOUCH SUPPORT -->
+
+<!-- GALAXY GECKO 2.0 — juego arcade with sound engine (ver nota).
+Nota: los sonidos depenen de "geckoarcadesnd.js". -->
+
+<!-- GALAXY GECKO 1.0 — juego arcade autónomo -->
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galaxy Gecko — Arcade</title>
+
+<style>
+:root{--g:#2ec27e;--ink:#000;--soft:#9bb9aa;--white:#e8fff3}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:var(--white);font-family:"Courier New",monospace}
+body{display:grid;place-items:center}
+#cabinet{position:relative;width:min(100vw,1280px);height:min(100vh,800px);overflow:hidden;background:#000;border:1px solid #173528;box-shadow:0 0 35px #2ec27e12}
+/*canvas{display:block;width:100%;height:100%;image-rendering:pixelated}*/
+/* --- Touch Suport by Llamita Encendida for [2312A] --- */
+/*canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none}*/
+/* --- Mouse Control Suport by Llamita Encendida for [2312D] --- */
+canvas{display:block;width:100%;height:100%;image-rendering:pixelated;touch-action:none;cursor:none}
+#hud{position:absolute;inset:13px 18px auto;display:flex;justify-content:space-between;pointer-events:none;letter-spacing:2px;text-shadow:0 0 9px #2ec27e88;font-weight:bold;font-size:clamp(11px,1.5vw,16px)}
+.hudbox{min-width:100px}.hudbox.center{text-align:center}.hudbox.right{text-align:right}
+.label{font-size:.68em;color:#789b88;margin-bottom:4px}.value{color:var(--g);font-size:1.18em}
+/*#overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#0005}*/
+/* --- Touch Suport by Llamita Encendida for [2312A] --- */
+#overlay{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#0005;pointer-events:none}
+.card{max-width:620px;padding:24px 28px;border:1px solid #2ec27e66;background:#020a07e8;box-shadow:0 0 30px #2ec27e12}
+#gameTitle{font-size:clamp(27px,5vw,55px);letter-spacing:.14em;color:var(--g);text-shadow:0 0 18px #2ec27e99;margin-bottom:20px}
+#headline{font-size:clamp(17px,2.5vw,25px);letter-spacing:.16em;color:#fff;margin:8px 0 16px;animation:blink 1s steps(2,start) infinite}
+#detail{font-size:clamp(11px,1.4vw,14px);line-height:1.8;color:#a8c9b8;white-space:pre-line}
+#prompt{font-size:12px;color:var(--g);letter-spacing:2px;margin-top:22px}
+#bottom{position:absolute;left:16px;right:16px;bottom:12px;display:flex;justify-content:space-between;align-items:end;pointer-events:none;color:#83ad98;font-size:11px;letter-spacing:1px;text-shadow:0 0 8px #2ec27e77}
+#powers{text-align:right;white-space:pre-line;color:#d4f8e4;line-height:1.5}
+#screen:focus{outline:none}
+@keyframes blink{50%{opacity:.25}}
+@media(max-width:600px){#cabinet{width:100vw;height:100vh;border:0}#hud{inset:9px 9px auto;font-size:10px;letter-spacing:1px}.hudbox{min-width:72px}#bottom{font-size:9px;bottom:8px}.card{padding:18px 14px}}
+/* si el puntero principal es un dedo chau leyenda */
+@media(pointer:coarse){#controls{display:none}}
+</style>
+
+</head>
+
+<body>
+
+<!-- ============================================================
+     CABINA ARCADE
+     La máquina completa: pantalla, marcadores, cartel de
+     ceremonia y barra inferior. El JavaScript busca cada
+     pieza por su id, por eso los id no se tocan.
+     ============================================================ -->
+<div id="cabinet">
+  <!-- .ZONE_01: SCREEN [PANTALLA DEL JUEGO] -->
+  <canvas id="screen" tabindex="0"></canvas>
+  <!-- .ZONE_02: HUD [MARCADORES SUPERIORES] -->
+  <div id="hud">
+    <!-- Marcador izquierdo: puntaje -->
+    <div class="hudbox">
+      <div class="label">SCORE</div>
+      <div class="value" id="score">000000</div>
+    </div>
+    <!-- Marcador central: nivel -->
+    <div class="hudbox center">
+      <div class="label">LEVEL</div>
+      <div class="value" id="level">01</div>
+    </div>
+    <!-- Marcador derecho: vidas Gecko -->
+    <div class="hudbox right">
+      <div class="label">GECKO</div>
+      <div class="value" id="lives">♥ ♥ ♥</div>
+    </div>
+  </div>
+  <!-- .ZONE_03: OVERLAY [CARTEL DE CEREMONIA]
+       Lo muestra y lo esconde el FilmDirector:
+       Insert Coin, Pausa, Nivel Superado, Gecko Capturado. -->
+  <div id="overlay">
+    <div class="card">
+      <div id="gameTitle">GALAXY GECKO</div>
+      <div id="headline">INSERT COIN</div>
+      <!--div id="detail">La nave Gecko viaja por el espacio.<br>El multiverso espera.</div>
+      <div id="prompt">ENTER / L PARA COMENZAR</div-->
+      <!-- Mouse Control Suport by Llamita Encendida for [2312D] -->
+      <div id="detail">La nave Gecko viaja por el espacio.<br>El multiverso espera.<br><br>MOUSE VUELA · CLICK DISPARA<br>DEDO CAPITÁN NAVEGA · DEDO GATILLO DISPARA</div>
+      <div id="prompt">CLICK · TOCAR · ENTER PARA COMENZAR</div>
+    </div>
+  </div>
+  <!-- .ZONE_04: BOTTOM [BARRA INFERIOR]
+       Izquierda: controles de la consola Gecko.
+       Derecha: poderes activos con su tiempo restante. -->
+  <div id="bottom">
+    <!--div id="controls">WASD / FLECHAS MOVER · J / X / ESPACIO DISPARAR · P PAUSA</div-->
+    <!-- Mouse Control Suport by Llamita Encendida for [2312D] -->
+    <div id="controls">[TECLADO + MOUSE]: WASD / FLECHAS / MOUSE MOVER · J / X / CLICK DISPARAR · P PAUSA</div>
+    <div id="powers"></div>
+  </div>
+</div>
+<!-- ============================================================ -->
+     
+<!-- geckoarcadesnd.js engine conector -->
+<script src="geckoarcadesnd.js"></script>
+
+<script>
+"use strict";
+
+/* GALAXY GECKO — juego arcade   
+   Motor común + clases de entidades + colisiones + escenarios.
+   Para balancear el juego, modificar CONFIG.
+*/
+// ============================================================
+// CONFIG: todas las perillas de balance de Galaxy Gecko.
+// Cambiar números acá, no en la lógica.
+// ============================================================
+const CONFIG={
+  // .ZONE_01: JUGADOR
+  initialLives:3,
+  playerSpeed:350,
+  playerY:.82,
+  playerHitGrace:1.35,
+  // .ZONE_02: DISPARO
+  playerShotSpeed:620,
+  shotCooldown:.25,
+  // .ZONE_03: ENEMIGOS, APARICIÓN
+  enemyMin:3,
+  enemyMax:5,
+  //enemyCap:7,
+  //spawnMin:.48,
+  //spawnMax:1.05,
+  enemyCap:9, //mas juego
+  spawnMin:.38, //mas juego
+  spawnMax:.85, //mas juego
+  // .ZONE_04: ENEMIGOS, MOVIMIENTO
+  enemySpeedMin:65,
+  enemySpeedMax:125,
+  // .ZONE_05: PODERES
+  powerDropChance:.17,
+  powerSpeed:105,
+  timedPowerSeconds:9,
+  // .ZONE_06: CEREMONIA DE TELEPORT
+  transitionSeconds:3.8,
+  teleportMaxSpeed:2200,
+  // .ZONE_07: PROGRESO Y PUNTAJE
+  //killsBase:16,
+  //killsPerLevel:2,
+  killsBase:28, //mas juego
+  killsPerLevel:4, //mas juego
+  pointsBase:100
+};
+// ============================================================
+
+// ============================================================
+// Recetas de sonido de Galaxy Gecko: el juego define, el motor ejecuta.
+// by Llamita Encendida for Gecko Streaming Plus C2D[2212A]
+GeckoArcadeSnd.registrar({
+  //disparo:{tipo:"tono",onda:"square",desde:880,hasta:220,dur:.12,vol:.14,prioridad:2,espera:70},
+  //disparoDoble:{tipo:"secuencia",onda:"square",notas:[880,1174],paso:.045,vol:.15,prioridad:2,espera:70},
+  //disparoDoble:{tipo:"secuencia",onda:"square",notas:[659,880],paso:.05,vol:.13,prioridad:2,espera:70},
+  //disparoDoble:{tipo:"tono",onda:"square",desde:760,hasta:150,dur:.17,vol:.16,prioridad:2,espera:70},
+  // --- New Sound --- 
+  disparo:{tipo:"tono",onda:"square",desde:700,hasta:170,dur:.15,vol:.14,prioridad:2,espera:70},
+  disparoDoble:{tipo:"tono",onda:"square",desde:980,hasta:240,dur:.11,vol:.15,prioridad:2,espera:70},
+  explosion:{tipo:"ruido",dur:.28,vol:.38,prioridad:5,espera:90},
+  golpe:{tipo:"tono",onda:"sawtooth",desde:220,hasta:55,dur:.35,vol:.35,prioridad:8},
+  "poder-double":{tipo:"secuencia",onda:"square",notas:[523,659,784,1046],paso:.07,vol:.16,prioridad:6},
+  "poder-slow":{tipo:"secuencia",onda:"triangle",notas:[392,330,262],paso:.12,vol:.18,prioridad:6},
+  "poder-life":{tipo:"secuencia",onda:"square",notas:[523,659,784,1046,1318],paso:.09,vol:.16,prioridad:7},
+  "poder-cloak":{tipo:"secuencia",onda:"sine",notas:[880,660,880],paso:.1,vol:.18,prioridad:6},
+  insertcoin:{tipo:"secuencia",onda:"square",notas:[988,1319],paso:.09,vol:.18,prioridad:9},
+  teleport:{tipo:"tono",onda:"sine",desde:90,pico:1400,hasta:90,dur:3.8,vol:.12,prioridad:9},
+  nivel:{tipo:"secuencia",onda:"square",notas:[523,659,784,1046],paso:.13,vol:.18,prioridad:9,cortaTodo:true},
+  gameover:{tipo:"secuencia",onda:"square",notas:[440,349,293,220],paso:.3,vol:.2,prioridad:10,cortaTodo:true},
+  pausa:{tipo:"tono",onda:"square",desde:660,hasta:440,dur:.12,vol:.14,prioridad:8},
+  reanuda:{tipo:"tono",onda:"square",desde:440,hasta:660,dur:.12,vol:.14,prioridad:8},
+  menu:{tipo:"musica",onda:"triangle",notas:[262,0,330,0,392,0,330,0],paso:.26,vol:.045},
+  fondo:{tipo:"musica",onda:"triangle",notas:[131,0,131,196,0,131,165,0],paso:.22,vol:.05}
+});
+// ============================================================
+
+const RAIZ_ESCENARIO=[1,1.122,.891,1.26,.943];
+
+const $=id=>document.getElementById(id);
+const canvas=$("screen"),ctx=canvas.getContext("2d");
+let W=960,H=600,DPR=1;
+function resize(){const r=canvas.getBoundingClientRect();DPR=Math.min(devicePixelRatio||1,2);W=Math.max(320,r.width);H=Math.max(360,r.height);canvas.width=Math.floor(W*DPR);canvas.height=Math.floor(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);if(stars)stars.resize();}
+window.addEventListener("resize",resize);
+
+const rand=(a,b)=>a+Math.random()*(b-a);
+const ri=(a,b)=>Math.floor(rand(a,b+1));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pick=a=>a[ri(0,a.length-1)];
+
+class Input{
+ //constructor(){this.down=new Set();this.once=new Set();}
+ // --- Touch Suport by Llamita Encendida for [2312A] ---  
+ //constructor(){this.down=new Set();this.once=new Set();this.touching=false;this.touchDX=0;this.touchDY=0;this.lastX=0;this.lastY=0;}
+ // --- Mejora de Touch Controls by Llamita Encendida for [2312B] --- 
+ constructor(){this.down=new Set();this.once=new Set();this.dedoCapitan=null;this.dedoGatillo=null;this.touchDX=0;this.touchDY=0;this.lastX=0;this.lastY=0;}
+ // ...
+ keydown(e){let k=e.key.toLowerCase();if([" ","arrowleft","arrowright","arrowup","arrowdown","enter"].includes(k))e.preventDefault();if(!this.down.has(k))this.once.add(k);this.down.add(k);}
+ keyup(e){this.down.delete(e.key.toLowerCase());}
+ held(...keys){return keys.some(k=>this.down.has(k));}
+ tap(...keys){return keys.some(k=>this.once.has(k));}
+ end(){this.once.clear();}
+}
+const input=new Input();
+addEventListener("keydown",e=>input.keydown(e));addEventListener("keyup",e=>input.keyup(e));addEventListener("blur",()=>input.down.clear());
+// --- New Control táctil: arrastrar comanda la nave, tocar es insert coin.
+// by Llamita Encendida for Galaxy Gecko 2.0 [2312A] --- 
+/*canvas.addEventListener("pointerdown",e=>{input.touching=true;input.lastX=e.clientX;input.lastY=e.clientY;input.once.add("enter");});
+canvas.addEventListener("pointermove",e=>{if(!input.touching)return;input.touchDX+=(e.clientX-input.lastX)*1.15;input.touchDY+=(e.clientY-input.lastY)*1.15;input.lastX=e.clientX;input.lastY=e.clientY;});
+["pointerup","pointercancel"].forEach(ev=>canvas.addEventListener(ev,()=>{input.touching=false;}));*/
+// --- Mejora de Touch Controls by Llamita Encendida for [2312B]
+// Control táctil : primer dedo capitán arrastra y vuela,
+// segundo dedo gatillo dispara mientras está apoyado. --- 
+/*
+canvas.addEventListener("pointerdown",e=>{
+ if(input.dedoCapitan===null){input.dedoCapitan=e.pointerId;input.lastX=e.clientX;input.lastY=e.clientY;input.once.add("enter");}
+ else if(input.dedoGatillo===null){input.dedoGatillo=e.pointerId;}
+});
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerId!==input.dedoCapitan)return;
+ input.touchDX+=(e.clientX-input.lastX)*1.15;
+ input.touchDY+=(e.clientY-input.lastY)*1.15;
+ input.lastX=e.clientX;input.lastY=e.clientY;
+});
+["pointerup","pointercancel"].forEach(ev=>canvas.addEventListener(ev,e=>{
+ if(e.pointerId===input.dedoCapitan)input.dedoCapitan=null;
+ if(e.pointerId===input.dedoGatillo)input.dedoGatillo=null;
+}));
+*/
+// --- Control de puntero : dedo capitán y dedo gatillo en touch,
+// mouse que vuela sin apretar y click gatillo en escritorio y Play.
+// by Llamita Encendida for Galaxy Gecko 2.0 [2312D] --- 
+canvas.addEventListener("pointerdown",e=>{
+ if(e.pointerType==="mouse"){input.dedoGatillo=e.pointerId;input.once.add("enter");return;}
+ if(input.dedoCapitan===null){input.dedoCapitan=e.pointerId;input.lastX=e.clientX;input.lastY=e.clientY;input.once.add("enter");}
+ else if(input.dedoGatillo===null){input.dedoGatillo=e.pointerId;}
+});
+canvas.addEventListener("pointermove",e=>{
+ if(e.pointerType==="mouse"){
+  //if(input.lastX||input.lastY){input.touchDX+=(e.clientX-input.lastX)*1.15;input.touchDY+=(e.clientY-input.lastY)*1.15;}
+  // --- Mouse Control Suport by Llamita Encendida for [2312D] --- 
+  if(input.lastX||input.lastY){input.touchDX+=e.clientX-input.lastX;input.touchDY+=e.clientY-input.lastY;}
+  input.lastX=e.clientX;input.lastY=e.clientY;return;
+ }
+ if(e.pointerId!==input.dedoCapitan)return;
+ input.touchDX+=(e.clientX-input.lastX)*1.15;
+ input.touchDY+=(e.clientY-input.lastY)*1.15;
+ input.lastX=e.clientX;input.lastY=e.clientY;
+});
+["pointerup","pointercancel"].forEach(ev=>canvas.addEventListener(ev,e=>{
+ if(e.pointerId===input.dedoCapitan)input.dedoCapitan=null;
+ if(e.pointerId===input.dedoGatillo)input.dedoGatillo=null;
+}));
+
+
+class StarField{
+ constructor(){this.items=[];this.resize();}
+ resize(){this.items=Array.from({length:125},()=>({x:Math.random()*W,y:Math.random()*H,z:rand(.25,1),s:rand(.6,1.8)}));}
+ update(dt,speed){for(const p of this.items){p.y+=speed*p.z*dt;if(p.y>H+4){p.y=-4;p.x=Math.random()*W;}}}
+ draw(streak=0){ctx.fillStyle="#fff";for(const p of this.items){ctx.globalAlpha=.35+p.z*.65;if(streak>.02){ctx.fillRect(p.x,p.y,Math.max(1,p.s*.7),2+streak*42*p.z);}else ctx.fillRect(p.x,p.y,p.s,p.s);}ctx.globalAlpha=1;}
+}
+let stars;
+
+class ScoreCounter{
+ constructor(){this.value=0;} add(n){this.value+=n;} render(){$("score").textContent=String(this.value).padStart(6,"0");}
+}
+
+class LifeCounter{
+ constructor(n){this.value=n;} lose(){this.value=Math.max(0,this.value-1);} gain(){this.value++;}
+ render(){$("lives").textContent=this.value?("♥ ".repeat(Math.min(this.value,8)).trim()+(this.value>8?" +"+(this.value-8):"")):"—";}
+}
+
+class Thing{
+ constructor(x,y,w,h){Object.assign(this,{x,y,w,h,active:true});}
+ get left(){return this.x-this.w/2} get right(){return this.x+this.w/2}
+ get top(){return this.y-this.h/2} get bottom(){return this.y+this.h/2}
+}
+
+class GeckoShip extends Thing{
+ constructor(){super(W/2,H*CONFIG.playerY,34,31);this.cool=0;this.grace=0;this.double=0;this.cloak=0;}
+ update(dt,game){let dx=(input.held("arrowright","d")?1:0)-(input.held("arrowleft","a")?1:0);let dy=(input.held("arrowdown","s")?1:0)-(input.held("arrowup","w")?1:0);
+ // --- Touch Suport by Llamita Encendida for [2312A] --- 
+ if(input.touchDX||input.touchDY){this.x=clamp(this.x+input.touchDX,22,W-22);this.y=clamp(this.y+input.touchDY,H*.53,H*.91);input.touchDX=0;input.touchDY=0;}
+ 
+ this.x=clamp(this.x+dx*CONFIG.playerSpeed*dt,22,W-22);this.y=clamp(this.y+dy*CONFIG.playerSpeed*.72*dt,H*.53,H*.91);
+ this.cool=Math.max(0,this.cool-dt);this.grace=Math.max(0,this.grace-dt);this.double=Math.max(0,this.double-dt);this.cloak=Math.max(0,this.cloak-dt);
+ 
+  //if(input.held(" ","j","x")&&this.cool<=0){
+  //if((input.held(" ","j","x")||input.touching)&&this.cool<=0){ // Touch Suport by Llamita Encendida for [2312A]
+  if((input.held(" ","j","x")||input.dedoGatillo!==null)&&this.cool<=0){ // Capitán y gatillo by Llamita Encendida for [2312B]
+    this.shoot(game);
+    this.cool=CONFIG.shotCooldown;
+  }
+ }
+ shoot(game){GeckoArcadeSnd.sonar(this.double>0?"disparoDoble":"disparo");if(this.double>0){game.shots.push(new Shot(this.x-9,this.y-15),new Shot(this.x+9,this.y-15));}else game.shots.push(new Shot(this.x,this.y-17));}
+ //draw(){if(this.cloak>0||(this.grace>0&&Math.floor(performance.now()/90)%2))return;ctx.save();ctx.translate(Math.round(this.x),Math.round(this.y));ctx.shadowColor="#2ec27e";ctx.shadowBlur=13;ctx.fillStyle="#e6fff3";
+ // --- Curvatura Dimensional by Llamita Encendida for [2312C] --- 
+ draw(){if(this.grace>0&&Math.floor(performance.now()/90)%2)return;ctx.save();if(this.cloak>0)ctx.globalAlpha=.25;ctx.translate(Math.round(this.x),Math.round(this.y));ctx.shadowColor="#2ec27e";ctx.shadowBlur=13;ctx.fillStyle="#e6fff3";
+ // Silueta compacta de nave arcade clásica: alas, fuselaje y propulsión.
+ ctx.fillRect(-3,-16,6,7);ctx.fillRect(-7,-10,14,5);ctx.fillRect(-12,-5,24,6);ctx.fillRect(-16,1,32,6);ctx.fillRect(-11,7,22,5);ctx.fillRect(-5,12,10,5);
+ ctx.fillStyle="#2ec27e";ctx.fillRect(-3,-8,6,18);ctx.fillRect(-20,2,4,4);ctx.fillRect(16,2,4,4);
+ ctx.fillStyle="#aaffd0";ctx.fillRect(-4,17,3,rand(5,10));ctx.fillRect(1,17,3,rand(5,10));ctx.restore();}
+}
+
+class Shot extends Thing{
+ constructor(x,y){super(x,y,4,13);}
+ update(dt){this.y-=CONFIG.playerShotSpeed*dt;if(this.bottom<0)this.active=false;}
+ draw(){ctx.fillStyle="#caffdf";ctx.shadowColor="#2ec27e";ctx.shadowBlur=10;ctx.fillRect(this.x-2,this.y-8,4,16);ctx.shadowBlur=0;}
+}
+
+class Enemy extends Thing{
+ constructor(x,y,type,level){super(x,y,28,25);Object.assign(this,{type,level,age:0,phase:rand(0,6.28),speed:rand(CONFIG.enemySpeedMin,CONFIG.enemySpeedMax)*(1+Math.min(level-1,8)*.045),drift:rand(24,76),points:CONFIG.pointsBase*level});}
+ update(dt,game){this.age+=dt;let slow=game.slow>0?.42:1;this.y+=this.speed*slow*dt;
+ // Patrones independientes por clase; ocultamiento elimina el seguimiento de Gecko.
+ let wave=Math.sin(this.age*(this.type==="bee"?3.1:this.type==="butterfly"?1.8:2.45)+this.phase);
+ this.x+=wave*this.drift*(this.type==="butterfly"?1.45:1)*dt;
+ if(this.type==="hunter"&&game.player.cloak<=0){this.x+=Math.sign(game.player.x-this.x)*Math.min(24,Math.abs(game.player.x-this.x)*.13)*dt;}
+ if(this.type==="dive"){this.y+=Math.sin(this.age*2+this.phase)*13*slow*dt;}
+ this.x=clamp(this.x,16,W-16);}
+ draw(){ctx.save();ctx.translate(Math.round(this.x),Math.round(this.y));let color=this.type==="bee"?"#f1d45e":this.type==="butterfly"?"#e68bc3":this.type==="hunter"?"#ff986f":"#aabaff";
+ ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=8;
+ if(this.type==="bee"){ctx.fillRect(-4,-11,8,5);ctx.fillRect(-10,-6,20,7);ctx.fillRect(-13,1,26,6);ctx.fillRect(-7,7,14,4);ctx.fillStyle="#222";ctx.fillRect(-2,-5,4,13);}
+ else if(this.type==="butterfly"){ctx.fillRect(-4,-10,8,20);ctx.fillRect(-14,-8,10,8);ctx.fillRect(4,-8,10,8);ctx.fillRect(-15,1,11,8);ctx.fillRect(4,1,11,8);ctx.fillRect(-5,9,10,4);}
+ else{ctx.fillRect(-5,-11,10,5);ctx.fillRect(-12,-6,24,7);ctx.fillRect(-15,1,30,7);ctx.fillRect(-8,8,16,5);ctx.fillStyle="#fff";ctx.fillRect(-7,-3,4,4);ctx.fillRect(3,-3,4,4);}
+ ctx.restore();}
+}
+const POWER={
+ double:{label:"DOBLE DISPARO",symbol:"Ⅱ",color:"#6ee7ff"},
+ slow:{label:"ENEMIGOS LENTOS",symbol:"S",color:"#c6a0ff"},
+ life:{label:"VIDA EXTRA",symbol:"+",color:"#ff8d9a"},
+ cloak:{label:"OCULTAMIENTO",symbol:"◇",color:"#e7fff4"}
+};
+
+class PowerObject extends Thing{
+ constructor(x,y,kind){super(x,y,19,19);this.kind=kind;this.phase=rand(0,6.28);}
+ update(dt){this.y+=CONFIG.powerSpeed*dt;this.x+=Math.sin(performance.now()/420+this.phase)*10*dt;if(this.y>H+20)this.active=false;}
+ collect(game){GeckoArcadeSnd.sonar("poder-"+this.kind);if(this.kind==="double")game.player.double=CONFIG.timedPowerSeconds;if(this.kind==="slow")game.slow=CONFIG.timedPowerSeconds;if(this.kind==="life")game.lives.gain();if(this.kind==="cloak")game.player.cloak=CONFIG.timedPowerSeconds;this.active=false;}
+ draw(){let p=POWER[this.kind];ctx.save();ctx.translate(this.x,this.y);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=12;ctx.fillRect(-8,-8,16,16);ctx.shadowBlur=0;ctx.fillStyle="#07100b";ctx.font="bold 12px monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(p.symbol,0,1);ctx.restore();}
+}
+
+class CollisionRules{
+ hit(a,b){return a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;}
+ evaluate(game){
+  // 1) Disparo Gecko + enemigo: destrucción y puntaje.
+  for(const shot of game.shots){if(!shot.active)continue;for(const enemy of game.enemies){if(enemy.active&&this.hit(shot,enemy)){shot.active=false;enemy.active=false;game.score.add(enemy.points);game.kills++;GeckoArcadeSnd.sonar("explosion");if(Math.random()<CONFIG.powerDropChance)game.powers.push(new PowerObject(enemy.x,enemy.y,pick(["double","slow","life","cloak"])));break;}}}
+  // 2) Enemigo + nave Gecko: pérdida de vida.
+  for(const enemy of game.enemies){if(enemy.active&&this.hit(enemy,game.player)){enemy.active=false;game.loseLife();}}
+  // 3) Nave Gecko + objeto de poder: activar beneficio.
+  for(const power of game.powers){if(power.active&&this.hit(power,game.player))power.collect(game);}
+ }
+}
+const LEVELS=[
+ {name:"ESPACIO PROFUNDO",scene:"space",types:["bee","butterfly","dive"],min:3,max:5,speed:1},
+ {name:"ÓRBITA URBANA",scene:"city",types:["bee","hunter","butterfly"],min:3,max:6,speed:1.08},
+ {name:"RUTA INTERGALÁCTICA",scene:"highway",types:["hunter","dive","bee"],min:4,max:6,speed:1.13},
+ {name:"MUNDO VERDE",scene:"forest",types:["butterfly","dive","hunter"],min:4,max:7,speed:1.18},
+ {name:"ANILLO PLANETARIO",scene:"planet",types:["bee","butterfly","hunter","dive"],min:4,max:7,speed:1.22}
+];
+
+class Scenario{
+ constructor(level){this.level=level;this.data=LEVELS[(level-1)%LEVELS.length];this.spawned=0;this.goal=CONFIG.killsBase+(level-1)*CONFIG.killsPerLevel;this.timer=.45;this.batch=ri(this.data.min,this.data.max);}
+ update(dt,game){if(game.kills>=this.goal)return;this.timer-=dt;if(this.timer<=0&&game.enemies.length<Math.min(CONFIG.enemyCap,this.batch+(levelBonus(this.level)))){let x=rand(30,W-30),type=pick(this.data.types);game.enemies.push(new Enemy(x,-25,type,this.level*this.data.speed));this.spawned++;this.timer=rand(CONFIG.spawnMin,CONFIG.spawnMax);}}
+ draw(){drawScenario(this.data.scene,this.level);}
+}
+function levelBonus(n){return Math.floor((n-1)/3);}
+function drawScenario(scene,level){
+ ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+ if(scene==="space"){stars.draw();return;}
+ if(scene==="city"){
+  stars.draw(.05);ctx.fillStyle="#07121a";
+  for(let x=0;x<W;x+=52){let h=70+((x*17+level*23)%150);ctx.fillRect(x,H-h,35,h);ctx.fillStyle="#173b35";for(let y=H-h+12;y<H-10;y+=18)ctx.fillRect(x+9,y,4,4);ctx.fillStyle="#07121a";}
+ }else if(scene==="highway"){
+  stars.draw(.03);ctx.fillStyle="#11191a";ctx.fillRect(W*.15,0,W*.7,H);
+  ctx.strokeStyle="#738b7c";ctx.lineWidth=2;ctx.setLineDash([20,22]);ctx.beginPath();ctx.moveTo(W*.38,0);ctx.lineTo(W*.38,H);ctx.moveTo(W*.62,0);ctx.lineTo(W*.62,H);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#263a34";ctx.fillRect(W*.13,0,5,H);ctx.fillRect(W*.85,0,5,H);
+ }else if(scene==="forest"){
+  stars.draw(.02);for(let i=0;i<22;i++){let x=(i*97+level*31)%W,y=(i*137)%H;ctx.fillStyle=i%2?"#09281d":"#103522";ctx.beginPath();ctx.arc(x,y,18+(i%4)*4,0,Math.PI*2);ctx.fill();}
+  ctx.strokeStyle="#173d2b";ctx.lineWidth=3;for(let i=0;i<8;i++){ctx.beginPath();ctx.moveTo(i*W/7,0);ctx.lineTo(i*W/7+25,H);ctx.stroke();}
+ }else if(scene==="planet"){
+  stars.draw(.02);let g=ctx.createRadialGradient(W*.5,H*.28,10,W*.5,H*.28,H*.7);g.addColorStop(0,"#274b47");g.addColorStop(.7,"#102c29");g.addColorStop(1,"#020807");ctx.fillStyle=g;ctx.beginPath();ctx.arc(W*.5,H*.28,H*.58,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#46796a";ctx.globalAlpha=.4;ctx.lineWidth=3;for(let i=0;i<5;i++){ctx.beginPath();ctx.ellipse(W*.5,H*.28,80+i*45,28+i*22,-.25,0,Math.PI*2);ctx.stroke();}ctx.globalAlpha=1;
+ }
+}
+
+class GameEngine{
+ constructor(){this.score=new ScoreCounter();this.lives=new LifeCounter(CONFIG.initialLives);this.player=new GeckoShip();this.shots=[];this.enemies=[];this.powers=[];this.rules=new CollisionRules();this.level=1;this.kills=0;this.slow=0;this.state="attract";this.scene=new Scenario(this.level);this.director=null;}
+ beginLevel(){this.player=new GeckoShip();this.shots=[];this.enemies=[];this.powers=[];this.kills=0;this.slow=0;this.scene=new Scenario(this.level);$("level").textContent=String(this.level).padStart(2,"0");GeckoArcadeSnd.musica("fondo",RAIZ_ESCENARIO[(this.level-1)%5]);this.state="playing";}
+ loseLife(){if(this.player.grace>0||this.player.cloak>0)return;GeckoArcadeSnd.sonar("golpe");this.lives.lose();this.player.grace=CONFIG.playerHitGrace;if(this.lives.value<=0)this.director.gameOver();}
+ update(dt){
+  if(this.state!=="playing")return;
+  this.slow=Math.max(0,this.slow-dt);this.player.update(dt,this);this.scene.update(dt,this);
+  this.shots.forEach(o=>o.update(dt));this.enemies.forEach(o=>o.update(dt,this));this.powers.forEach(o=>o.update(dt));
+  this.rules.evaluate(this);
+  this.enemies.forEach(o=>{if(o.y>H+35)o.active=false;});
+  this.shots=this.shots.filter(o=>o.active);this.enemies=this.enemies.filter(o=>o.active);this.powers=this.powers.filter(o=>o.active);
+  this.score.render();this.lives.render();this.updatePowerUI();
+  if(this.kills>=this.scene.goal&&this.enemies.length===0){this.state="levelclear";this.director.levelClear();}
+ }
+ updatePowerUI(){let a=[];if(this.player.double>0)a.push("DOBLE "+this.player.double.toFixed(1)+"s");if(this.slow>0)a.push("LENTO "+this.slow.toFixed(1)+"s");if(this.player.cloak>0)a.push("OCULTO "+this.player.cloak.toFixed(1)+"s");$("powers").textContent=a.join("\n");}
+ draw(){this.scene.draw();this.shots.forEach(o=>o.draw());this.enemies.forEach(o=>o.draw());this.powers.forEach(o=>o.draw());this.player.draw();}
+}
+
+class FilmDirector{
+ constructor(game){this.game=game;game.director=this;this.phase="attract";this.time=0;this.last=0;}
+ show(head,detail,prompt){$("overlay").style.display="grid";$("headline").textContent=head;$("detail").textContent=detail;$("prompt").textContent=prompt;}
+ hide(){$("overlay").style.display="none";}
+ insertCoin(){GeckoArcadeSnd.musica(null);GeckoArcadeSnd.sonar("insertcoin");GeckoArcadeSnd.sonar("teleport");this.phase="teleport";this.time=0;this.game.state="transition";this.hide();}
+ levelClear(){GeckoArcadeSnd.musica(null);GeckoArcadeSnd.sonar("nivel");this.phase="levelclear";this.show("NIVEL SUPERADO","Puntaje: "+this.game.score.value+"\nGecko llegó al final de este escenario.\n\n¿Preparamos el siguiente salto?","ENTER / L PARA CONTINUAR");}
+ gameOver(){GeckoArcadeSnd.musica(null);GeckoArcadeSnd.sonar("gameover");this.phase="gameover";this.game.state="gameover";this.show("GECKO CAPTURADO","Puntaje final: "+this.game.score.value+"\nNivel alcanzado: "+this.game.level,"ENTER / L PARA VOLVER A JUGAR");}
+ update(dt){
+  if(this.phase==="attract"){stars.update(dt,28);}
+  else if(this.phase==="teleport"){this.time+=dt;let t=clamp(this.time/CONFIG.transitionSeconds,0,1);let speed=t<.5?28+Math.pow(t*2,2)*CONFIG.teleportMaxSpeed:28+Math.pow((1-t)*2,2)*CONFIG.teleportMaxSpeed;stars.update(dt,speed);if(t>=1){this.phase="playing";this.game.beginLevel();}}
+  else if(this.phase==="playing"){stars.update(dt,this.game.slow>0?5:0);this.game.update(dt);}
+  else if(this.phase==="levelclear"||this.phase==="gameover"){stars.update(dt,12);}
+ }
+ draw(){
+  ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);
+  if(this.phase==="playing"){this.game.draw();return;}
+  if(this.phase==="teleport"){let t=clamp(this.time/CONFIG.transitionSeconds,0,1),v=t<.5?t*2:(1-t)*2;stars.draw(v);this.game.player.draw();return;}
+  stars.draw();this.game.player.draw();
+ }
+}
+function frame(now){let dt=Math.min(.035,(now-(frame.last||now))/1000);frame.last=now;
+ if(input.tap("enter","l")){
+  if(director.phase==="attract"){director.insertCoin();}
+  else if(director.phase==="levelclear"){game.level++;$("level").textContent=String(game.level).padStart(2,"0");director.insertCoin();}
+  else if(director.phase==="gameover"){game.score=new ScoreCounter();game.lives=new LifeCounter(CONFIG.initialLives);game.level=1;game.score.render();game.lives.render();$("level").textContent="01";director.insertCoin();}
+ }
+ if(input.tap("p")&&director.phase==="playing"){game.state=game.state==="paused"?"playing":"paused";if(game.state==="paused"){director.phase="paused";GeckoArcadeSnd.pausarMusica(true);GeckoArcadeSnd.sonar("pausa");director.show("PAUSA","La nave Gecko espera.","P PARA CONTINUAR");}}
+ else if(input.tap("p")&&director.phase==="paused"){director.phase="playing";GeckoArcadeSnd.pausarMusica(false);GeckoArcadeSnd.sonar("reanuda");game.state="playing";director.hide();}
+ director.update(dt);director.draw();input.end();requestAnimationFrame(frame);
+}
+resize();
+stars=new StarField();
+const game=new GameEngine();
+const director=new FilmDirector(game);
+GeckoArcadeSnd.musica("menu");
+game.score.render();
+game.lives.render();
+$("level").textContent="01";
+
+// --- La cabina pide el foco al nacer, para que Enter funcione sin click previo. ---
+canvas.focus({preventScroll:true});
+
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

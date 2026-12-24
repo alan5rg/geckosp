@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gecko Arcade</title>
+
+<!-- GeckoArcade 2.0[2412] -->
+
+<!--
+
+🦎💚🎄
+
+¡Tres universos reunidos bajo un mismo gabinete que los contiene!
+
+- 🕹️ FamilyGecko: la nostalgia de los 8 bits.
+- 🎮 ColecoGecko: la evolución de los cartuchos.
+- 👾 ArcadeGecko: la experiencia arcade.
+
+GeckoArcade: tres generaciones, cinco cartuchos, 64 PetaQbytes de Amor Puro Extraterrestre.
+
+-->
+
+<style>
+:root {
+    --gecko: #00ff88;
+    --gecko-rgb: 0, 255, 136;
+    --bg: #080b09;
+    --panel: #101411;
+    --line: #174b34;
+    --text: #d8ffe9;
+    --muted: #70a98a;
+    --alert: #c40d0d;
+}
+* { box-sizing: border-box; }
+html, body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--gecko);
+    font-family: "Courier New", monospace;
+}
+body { overflow: hidden; }
+#arcade {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    border:1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: 0 0 10px rgba(var(--gecko-rgb), 0.45);
+}
+header, footer {
+    text-align: center;
+    flex: 0 0 auto;
+}
+header {
+    padding: 12px 8px 16px;
+    border-bottom: 1px solid var(--line);
+    font-size: clamp(20px, 3vw, 30px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(var(--gecko-rgb), .25);
+}
+footer {
+    padding: 12px 8px 8px;
+    border-top: 1px solid var(--line);
+    color: var(--gecko);
+    font-size: clamp(12px, 1.7vw, 16px);
+    letter-spacing: .5px;
+}
+
+.arcade-subtitle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 5px;
+  line-height: 1.3;
+}
+.arcade-subtitle-main {
+  font-size: 0.75em;
+  opacity: 0.85;
+  letter-spacing: 1px;
+}
+.arcade-subtitle-lineage {
+  font-size: 0.65em;
+  opacity: 0.65;
+  letter-spacing: 0.5px;
+}
+
+#catalog {
+    width: min(100%, 760px);
+    margin: auto;
+    display: grid;
+    gap: 8px;
+    padding: 8px 0;
+}
+.game-button {
+    width: 100%;
+    min-height: 54px;
+    border: 1px solid var(--line);    
+    border-radius:4px;
+    background: var(--panel);
+    color: var(--gecko);
+    font: inherit;
+    font-size: clamp(14px, 2vw, 18px);
+    text-align: left;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+}
+.game-button:hover, .game-button:focus-visible {
+    outline: none;
+    border-color: var(--gecko);
+    background: rgba(var(--gecko-rgb), 0.3);
+    box-shadow: 0 0 12px rgba(var(--gecko-rgb), .12);
+}
+.game-button:focus-visible {
+   outline: 1px solid var(--gecko);
+   outline-offset: 3px;
+}
+.game-button::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 12px;
+    font-size: .8em;
+}
+.game-button:disabled {
+    cursor: default;
+    opacity: .45;
+}
+
+.apagar-btn{  
+  background:rgba(0,0,0,0.6);
+  color:var(--gecko);
+  border:1px solid var(--gecko);
+  padding:4px 6px;
+  border-radius:4px;
+  font-family:monospace;
+  font-weight:400;
+  cursor:pointer;
+  font-size:1.5em;
+  z-index:10;
+}
+.apagar-btn:hover, .apagar-btn:focus-visible {
+  background: rgba(var(--gecko-rgb), 0.3);
+  border-color: var(--gecko);
+  color: #FFF;
+  box-shadow: 0 0 10px rgba(var(--gecko-rgb), 0.6);
+  outline: none;
+}
+
+#player-view {
+    display: none;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    border: 1px solid var(--line);
+    background: #000;
+}
+#player-bar {
+    min-height: 37px; /*42px*/
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text);
+    font-size: 10px; /*13px*/
+}
+#game-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+#back-button {
+    flex: 0 0 auto;
+    border: 1px solid var(--gecko);
+    border-radius: 2px;
+    padding: 4px 10px;
+    background: transparent;
+    color: var(--gecko);
+    font: inherit;
+    cursor: pointer;
+}
+#back-button:hover { background: rgba(var(--gecko-rgb), .12); }
+#game-frame {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    border: 0;
+    background: #000;
+}
+
+body.playing .arcade-subtitle,
+body.playing .apagar-btn {
+  display: none;
+}
+
+body.playing #catalog,
+body.playing header,
+body.playing footer { display: none; }
+body.playing #player-view { display: flex; }
+@media (max-width: 520px) {
+    #arcade { padding: 7px; gap: 8px; }
+    .game-button { min-height: 48px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<main id="arcade">
+    <header> &lt;&lt;&lt;🦎 Gecko Arcade ❤️&gt;&gt;&gt; </header>
+
+    <div class="arcade-subtitle">
+        <span class="arcade-subtitle-main">Game Console Retro</span>
+        <span class="arcade-subtitle-lineage">[ Family Gecko · Coleco Gecko · Arcade Gecko ]</span>
+    </div>
+
+    <section id="catalog" aria-label="Game catalog"></section>
+
+    <section id="player-view" aria-label="Game player">
+        <div id="player-bar">
+            <span id="game-name"></span>
+            <button id="back-button" type="button">[ &lt;&lt; ARCADE ]</button>
+        </div>
+        <iframe id="game-frame" title="Game" allow="autoplay; fullscreen; gamepad"></iframe>
+    </section>
+
+    <button class="apagar-btn" id="apagar-button" type="button" tabindex="6" onclick="apagarConsola()">[ Apagar Consola ] </button>
+
+    <footer>&lt;&lt;&lt;🦎 Lo Pequeño También Juega en Lo Inmenso 🕹️&gt;&gt;&gt;</footer>
+</main>
+
+<script>
+// ÚNICA ZONA DE CONFIGURACIÓN: agregá, quitá o modificá cartuchos acá.
+/*
+const cartridges = [
+    { name: "🦎 Galaxy Gecko", file: "games/galaxygecko.html" },
+    { name: "🦎 Gecko Jungle Run", file: "games/geckojunglerun.html" },
+    { name: "🦎 Gecko Delivery", file: "games/geckodelivery.html" },
+    { name: "🦎 Gecko's World", file: "games/geckosworld.html" },
+    { name: "🦎 Gecko Night Hunters B3", file: "games/geckonighthunters.html" }
+];
+*/
+// by Llamita Encendida for GeckoArcade 2.0[2412]
+const cartridges = [
+    { name: "🦎 Galaxy Gecko", file: "games/galaxygecko.html" },
+    { name: "[ INSERTAR CARTUCHO ]" },
+    { name: "[ INSERTAR CARTUCHO ]" },
+    { name: "[ INSERTAR CARTUCHO ]" },
+    { name: "[ INSERTAR CARTUCHO ]" }
+];
+
+const catalog = document.getElementById("catalog");
+const frame = document.getElementById("game-frame");
+const gameName = document.getElementById("game-name");
+
+function renderCatalog() {
+    catalog.replaceChildren();
+    let tabIndex = 1;
+    cartridges.forEach((cartridge) => {
+        const button = document.createElement("button");
+        button.className = "game-button";
+        button.type = "button";   
+        button.tabIndex = tabIndex++;
+        button.textContent = cartridge.name;
+        button.disabled = !cartridge.file; // Ranura vacía: se ve, no se juega. by Llamita Encendida for GeckoArcade 2.0[2412]
+        button.addEventListener("click", () => launchCartridge(cartridge));
+        catalog.appendChild(button);
+    });
+
+    catalog.querySelector(".game-button")?.focus();
+}
+
+function launchCartridge(cartridge) {
+    gameName.textContent = cartridge.name;
+    document.body.classList.add("playing");
+    frame.src = cartridge.file;
+}
+
+function returnToCatalog() {
+    frame.src = "about:blank";
+    document.body.classList.remove("playing");
+}
+
+/*
+// Para página local:
+function apagarConsola() {
+  window.parent.postMessage({ type: 'arcade_off' }, '*');
+}
+*/
+
+// Para Server//GitHub Pages (activar al subir):
+function apagarConsola() {
+  window.parent.postMessage({ type: 'arcade_off' }, window.location.origin);
+}   
+
+
+document.getElementById("back-button").addEventListener("click", returnToCatalog);
+
+renderCatalog();
+
+// Focus trap en el overlay. Cuando el Tab intenta salir, lo devolvemos al inicio:
+document.addEventListener('keydown', (e) => {
+    /*
+    if (e.key === 'Tab' && !e.shiftKey && document.activeElement === document.getElementById('apagar-button')) {
+    e.preventDefault();
+    document.querySelector('.game-button').focus();
+    }
+    */
+    // NOva Fix Reverse Tab NAvigation
+    if (e.key === 'Tab') {
+        const first = document.querySelector('.game-button');
+        const last = document.getElementById('apagar-button');
+
+        if (!e.shiftKey && document.activeElement === last) {
+            e.preventDefault();
+            first.focus();
+        }
+
+        if (e.shiftKey && document.activeElement === first) {
+            e.preventDefault();
+            last.focus();
+        }
+    }
+});    
+
+</script>
+</body>
+</html>
+
