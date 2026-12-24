@@ -4491,6 +4491,7 @@ function renderDashLevel2Favoritos() {
   if (!dash) return;
 
   dash.innerHTML = '';
+  dash.scrollTop = 0; // El morral nace arriba; si suena un favorito, viaja y lo centra. by Llamita Encendida for C2D[2412B]
 
   if (!data.favorites || !data.favorites.length) {
     dash.style.display = 'none'; // Morral vacío: no se ve Nivel 2
