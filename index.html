@@ -3195,7 +3195,7 @@ function renderTree() {
     `;
     treeEl.appendChild(madreEl);
   });
-  /*
+  
   // -------------------------------------------------------------------------- //
   // 4.🕹️GeckoArcade
   // Evaluar si realmente quiero que se Active con barra de espacio alguna cosa!!!
@@ -3209,14 +3209,14 @@ function renderTree() {
       onclick="selectArcade(this)"
       onkeydown="if(event.key==='Enter')selectArcade()"
     >
-      <div class="folder-title">🕹️ Gecko Arcade</div>
+      <div class="folder-title">🎄🕹️ Gecko Arcade</div>
       <span class="folder-count">5</span>
       <span class="sinsaltos">${arcadeActive ? '|·|▼' : '||▶'}</span>
     </div>
   `;
   treeEl.appendChild(geckoArcade);   
   // -------------------------------------------------------------------------- //
-  */
+  
   updateListSelectOptions();
 
   // DashGeckoBoard: actualizar si está visible
@@ -4580,8 +4580,8 @@ function selectArcade() {
 
 // ... y al apagar la consola Reproduce el lastchannel 
 window.addEventListener('message', (e) => {
-  // Para GitHub Pages (activar al subir):
-  // if (e.origin !== window.location.origin) return;
+  // Para Server/GitHub Pages (activar al subir):
+  if (e.origin !== window.location.origin) return;
 
   if (e.data?.type !== 'arcade_off') return;
 
