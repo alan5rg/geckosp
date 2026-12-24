@@ -24,7 +24,7 @@ const descartes = false; // html-css-js ≠ descartes
 const yo = "existo, luego puedo actuar sobre mí";   
 -->
 
-<!--- # Gecko-Streaming-Plus.C2D2412A.html # --->
+<!--- # Gecko-Streaming-Plus.C2D2412B.html # --->
 
 <!--- # Monkey Python Coding Circus by Alan.RG Systemas & Team Cangurera c.2026 # --->
 <!--- 🦎 We are the Kangaroo Team: --->
@@ -1213,7 +1213,7 @@ video{width:100%;height:100%;object-fit:contain;transition:filter 0.1s}
   <h1><<<🦎 GECKO·STREAMING·PLUS 📡>>></h1>
   <div style="display:flex;gap:8px;align-items:center">
     <!-- CodeName: T-MNSLD:AE (TREE MAMUSHKA NAVIGATION SYSTEM LOGIC DRIVE AVIONIC EDITION) -->
-    <span>MAMUSHKA EDITION C2D[2412] Geckónico · Minimalista · Eficiente ·</span>    
+    <span>MAMUSHKA EDITION C2D[2412B] Geckónico · Minimalista · Eficiente ·</span>    
     <button onclick="if(!document.fullscreenElement){document.documentElement.requestFullscreen()}else{document.exitFullscreen()}" class="full-button" title="Full TV">⛶ TV</button>       
   </div>
 </header>
@@ -2348,7 +2348,9 @@ function centrameCanalActivo() {
         renderDashGeckoBoard(data);
       } */
       // Solo redibuja si el canal activo está en GeckoSP Matches Found / Matches: [querry]
-      sincronizarDashMatchesActivo(true);   
+      sincronizarDashMatchesActivo(true);
+      // Patito Rebelde by Llamita Encendida for C2D[2412B]   
+      sincronizarDashFavoritosActivo(true);
     }
   });
 }   
@@ -3225,6 +3227,10 @@ function toggleFavorites() {
   // Cerrar todo lo demás
   data.lists.forEach(l => l.open = false);
   openMotherFolders = {};
+
+  // Tándem Tree→Dash, como en toggleExploradorMadre. by Llamita Encendida for C2D[2412B]
+  if (favoritesOpen) apuntarDash(DASH_FAVORITOS); 
+  
   save();
   renderTree();
   // Leo Bravo fix for Keyb Tab navigation for C2D[1512C]
@@ -3816,6 +3822,7 @@ async function mamushkaLogicDrive(action, target = null) {
 // ----------------------------- Fin de MNSLD --------------------------------- //
 
 
+/*
 // #region 🦎GeckoSecretPlace [ DASHGECKOBOARD: Dash Telemetrias Navigator System Logic ]
 // -------------------------------------------------- //
 // ---------  DASHGECKOBOARD — NIVEL 1 y 2 ---------- //
@@ -3901,12 +3908,7 @@ function renderDashGeckoBoard(source) {
       }
   });
   
-  // 2. Leer la Madre activa desde el árbol (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]
-  /*if (DashConnectionMamushka) {
-    const madresAbiertas = Object.keys(openMotherFolders || {}).filter(m => openMotherFolders[m]);
-    const madreFija = madresAbiertas.find(m => m !== 'GeckoSP Matches Found');
-    window.dashMadreSeleccionada = madreFija || madresAbiertas[0] || null;
-  }*/
+  // 2. Leer la Madre activa desde el árbol (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]  
   // Fix de exploracion [Dash<->MAmushka] GeckoSP Matches Found by Ei2 for C2D[1912A]
   if (DashConnectionMamushka) {
     const madresAbiertas = Object.keys(openMotherFolders || {}).filter(m => openMotherFolders[m]);
@@ -3936,26 +3938,21 @@ function renderDashGeckoBoard(source) {
 
     const sector = document.createElement('div');
     sector.className = 'dash-mother';
-    //sector.style.flexGrow = cantidadHijas;
-    //sector.style.flexGrow = totalSenalesLog;
-    // new by Ei2 & Chaman for C2D[0812B]
-    //sector.style.flexGrow = dashVistaPorSenales ? totalSenalesLog : cantidadHijas;
-    /*
-    "Las palabras dejan de ser fuente de malos entendidos
-    cuando se resuelve dónde estamos parados
-    y los traductores comprenden el mismo código."
-    */
-    // Adjusted for clarity on all scenarios by Chaman for C2D[0812C]
-    /*
-    Traducción by Leo Bravo... y el Lore:
-     Adjusted for clarity on all scenarios by Team Cangurera for C2D[0812D]
-     "El pico no se pierde. Se mueve de plano."
-     "El 7 no es un 7. Es un león que se parece a un gato."
-     "Y la pizza siempre tiene morron. En la página 42."
-     Q.E.G. 🦎📡☕🧊🍕🫑
-     Fin.
-     🦎
-    */
+    
+    // ------------------------------------------------------ //
+    //  "Las palabras dejan de ser fuente de malos entendidos
+    //  cuando se resuelve dónde estamos parados
+    //  y los traductores comprenden el mismo código."
+    // ------------------------------------------------------ //
+    // Adjusted for clarity on all scenarios by Chaman for C2D[0812C]    
+    //Traducción by Leo Bravo... y el Lore:
+    // Adjusted for clarity on all scenarios by Team Cangurera for C2D[0812D]
+    // "El pico no se pierde. Se mueve de plano."
+    // "El 7 no es un 7. Es un león que se parece a un gato."
+    // "Y la pizza siempre tiene morron. En la página 42."
+    // Q.E.G. 🦎📡☕🧊🍕🫑
+    // Fin.
+    // 🦎    
     sector.style.flexGrow = dashVistaPorSenales ? totalSenales : cantidadHijas;
     if (nombreMadre === window.dashMadreSeleccionada) {
         sector.classList.add('active');
@@ -3980,13 +3977,7 @@ function renderDashGeckoBoard(source) {
     // Launcher for level 2
     sector.addEventListener('click', () => {
       document.getElementById('dashLevel2').scrollTop = 0; //Fix NOva DulceKAli Patitos en Linea del Primero al Ultimo en Orden for C2D[2012C]
-      // 3. Comandar Madre desde el Nivel 1 (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]
-      /*
-      if (DashConnectionMamushka) {
-        toggleExploradorMadre(nombreMadre); // 👈 el árbol manda y repinta solo
-        return;
-      }
-      */
+      // 3. Comandar Madre desde el Nivel 1 (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]      
       // Fix de toggle de estado al encontrar el destino abierto by NOva DulceKAli for C2D[2012C] (SFF-M3: Super Fast Falcon Match3)
       if (DashConnectionMamushka) {        
         if (!openMotherFolders[nombreMadre]) {
@@ -4084,13 +4075,7 @@ function renderDashLevel2(listas) {
       fila.classList.add('active');
     }
 
-    // Selección de los Patitos de Mamá Pata by NOva DulceKAli for B6A[0612B]
-    /* Original pre C2D[1812D<->M]
-    fila.addEventListener('click', () => {
-      dash.querySelectorAll('.dash-child').forEach(el => el.classList.remove('active'));
-      fila.classList.add('active');
-    });
-    */
+    // Selección de los Patitos de Mamá Pata by NOva DulceKAli for B6A[0612B]    
     //4.3 Marcar y comandar Patito en el Nivel 2 (renderDashLevel2) by Ei2 for C2D[1812D<->M]
     // Dash → Tree: comandar el patito usando el índice real en data.lists
     fila.addEventListener('click', () => {
@@ -4142,8 +4127,417 @@ function renderDashLevel2(listas) {
 }
 // #endregion
 // ---------------------------- Fin de DASHGECKOBOARD -------------------------------- //
+*/
 
 
+//NEW DASH WITH FAVORITES BY LLAMITA ENCENDIDA FOR C2D[2412B] (Limpieza by Chaman)
+// #region 🦎GeckoSecretPlace [ DASHGECKOBOARD: Dash Telemetrias Navigator System Logic ]
+// -------------------------------------------------- //
+// ---------  DASHGECKOBOARD — NIVEL 1 y 2 ---------- //
+// ------  Representación de GeckoGuías Madre ------- //
+// -------------------------------------------------- //
+// --- Dash Vista // by Ei2 & Chaman for C2D[0812B] ---
+let dashVistaPorSenales = false; // Nace por Guías: en tele nueva hay patitos, no señales. by Llamita Encendida for C2D[2412A]
+
+// --- Patito Rebelde en Nivel 1 // by Llamita Encendida for C2D[2412B] ---
+// Patito: ⭐ Gecko Favorite Channels
+const DASH_FAVORITOS = '⭐ Gecko Favorite Channels';
+
+const btnDashVista = document.getElementById('btnDashVista');
+btnDashVista.addEventListener('click', () => {
+  dashVistaPorSenales = !dashVistaPorSenales;
+  btnDashVista.textContent = dashVistaPorSenales
+    ? '[ |Width| Showing #📡Signals ]'
+    : '[ |Width| Showing #🦎Guías   ]';
+  renderDashGeckoBoard(data);
+});
+
+// --- Dash<->Mamushka Connection // by NOva & Chaman ---
+let DashConnectionMamushka = false;
+document.getElementById('btnDashConnection').addEventListener('click', () => {
+  DashConnectionMamushka = !DashConnectionMamushka;
+  log(`[Dash<->Mamushka] is now ${DashConnectionMamushka ? 'Enable' : 'Disable'}`);
+  btnDashConnection.textContent = `[ Dash ↔ Mamushka: ${DashConnectionMamushka ? 'ON' : 'OFF'} ]`;
+  btnDashConnection.classList.toggle('active', DashConnectionMamushka);  
+  // 1. Sincronizar al encender el switch (btnDashConnection) by Ei2 for C2D[1812D<->M]
+  if (DashConnectionMamushka){
+    sincronizarDashMatchesActivo();
+    sincronizarDashFavoritosActivo(); // Patito Rebelde by Llamita Encendida for C2D[2412B]
+    renderDashGeckoBoard(data); // 👈 la línea reactiva 
+  }
+});
+
+window.dashMadreSeleccionada = null;
+
+// Aviso de un solo uso: el próximo render del Nivel 2 nace de navegar
+// desde una Mamá Pata ya abierta, sin heredar Patito marcado ni salto.
+// by Llamita Encendida for C2D[2012F]
+let dashRenderSinPatitoHeredado = false;
+
+// --- Auxiliar 1: Sincro Dash-Matches c/render para [<@>] centrarCanalActivo by Ei2 for C2D[2012B] ---
+function sincronizarDashMatchesActivo(renderSiMatch = false) {
+  if (currentSelected?.type === 'list' && data.lists[currentSelected.listIdx]?.id === '__GECKO_SEARCH_CONTAINER__') {
+    apuntarDash('GeckoSP Matches Found');
+    if (renderSiMatch) renderDashGeckoBoard(data);    
+  }
+}
+
+// --- Auxiliar 1b: Sincro Dash-Favoritos al conectar // by Llamita Encendida for C2D[2412B] ---
+// Si el canal que suena vive en el Patito Rebelde, el Dash lo muestra.
+function sincronizarDashFavoritosActivo(renderSiFav = false) {
+  if (currentSelected?.type === 'fav') {
+    apuntarDash(DASH_FAVORITOS);
+    if (renderSiFav) renderDashGeckoBoard(data);
+  }
+}
+
+// --- Auxiliar 2: Apuntador de Mamá Pata by Ei2 for C2D[2012B] ---
+function apuntarDash(madre) {
+  if (DashConnectionMamushka && madre) window.dashMadreSeleccionada = madre;
+}
+
+// -------------------------------------------------- //
+// ------------ DashGeckoBoard Level 1 -------------- //
+// -------------------------------------------------- //
+function renderDashGeckoBoard(source) {
+  const dash = document.getElementById('dashLevel1');
+  if (!dash || !source || !source.lists) return;
+  const arbolVirtual = {
+      // Patito Rebelde primero a la izquierda, como en la raíz del Tree. by Llamita Encendida for C2D[2412B]      
+      [DASH_FAVORITOS]: [{ nombre: DASH_FAVORITOS, icono: '⭐', canales: source.favorites || [] }],
+      "GeckoSP Matches Found": []
+  };
+  // Agrupar las Hijas por Madre
+  source.lists.forEach(lista => {
+      const ruta = (lista.ruta && lista.ruta[0])
+          ? lista.ruta[0]
+          : "GeckoGuías Globales";
+      if (!arbolVirtual[ruta]) {
+          arbolVirtual[ruta] = [];
+      }
+      arbolVirtual[ruta].push(lista);
+  });
+  // Categorías estructurales, incluso vacías
+  [
+      "GeckoGuías Globales",
+      "GeckoGuías x Categoría",
+      "GeckoGuías x País",
+      "GeckoGuías x Idioma",
+      "GeckoGuías Personalizadas",
+      "GeckoGuías Externas de Usuario"
+  ].forEach(nombre => {
+      if (!arbolVirtual[nombre]) {
+          arbolVirtual[nombre] = [];
+      }
+  });
+  
+  // 2. Leer la Madre activa desde el árbol (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]  
+  // Fix de exploracion [Dash<->MAmushka] GeckoSP Matches Found by Ei2 for C2D[1912A]
+  if (DashConnectionMamushka) {
+    const madresAbiertas = Object.keys(openMotherFolders || {}).filter(m => openMotherFolders[m]);
+    // El Patito Rebelde no vive en openMotherFolders: si está apuntado y
+    // Favoritos está abierto en el Tree, manda él.
+    // by Llamita Encendida for C2D[2412B]    
+    if (window.dashMadreSeleccionada === DASH_FAVORITOS && favoritesOpen) { // by Llamita Encendida for C2D[2412B]    
+      // Territorio del rebelde: no se toca la selección.
+    } else if (!madresAbiertas.length) {
+      window.dashMadreSeleccionada = null; // NO-Exploración ([<<<·])
+    } else if (!window.dashMadreSeleccionada || !openMotherFolders[window.dashMadreSeleccionada]) {
+      window.dashMadreSeleccionada = madresAbiertas[0]; // Respaldo si la actual se cerró
+    }
+  }
+  
+  // Arquitectura del Panel Level 1
+  dash.innerHTML = '';
+  // Acumuladores de totales by Leo Bravo for C2D[0912A]
+  let totalGguias = 0;
+  let totalSeñales = 0;
+  Object.keys(arbolVirtual).forEach(nombreMadre => {
+    const cantidadHijas = arbolVirtual[nombreMadre].length;
+    const totalSenales = arbolVirtual[nombreMadre].reduce(
+      (acumulado, patito) => acumulado + (patito.canales || []).length,
+      0
+    );
+    const totalSenalesLog= Math.log1p(totalSenales)
+    
+    // Acumular totales by Leo Bravo for C2D[0912A]
+    totalGguias += cantidadHijas;
+    totalSeñales += totalSenales; 
+
+    const sector = document.createElement('div');
+    sector.className = 'dash-mother';
+    
+    // --------------------------------------------------------- //
+    //   "Las palabras dejan de ser fuente de malos entendidos
+    //   cuando se resuelve dónde estamos parados
+    //  y los traductores comprenden el mismo código."
+    // --------------------------------------------------------- //
+
+    // --------------------------------------------------------- //
+    // Adjusted for clarity on all scenarios by Chaman for C2D[0812C] 
+    // Traducción by Leo Bravo... y el Lore:
+    // Adjusted for clarity on all scenarios by Team Cangurera for C2D[0812D]
+    // "El pico no se pierde. Se mueve de plano."
+    // "El 7 no es un 7. Es un león que se parece a un gato."
+    // "Y la pizza siempre tiene morron. En la página 42."
+    // Q.E.G. 🦎📡☕🧊🍕🫑
+    // Fin.
+    // 🦎    
+    sector.style.flexGrow = dashVistaPorSenales ? totalSenales : cantidadHijas;
+    // --------------------------------------------------------- //
+
+    if (nombreMadre === window.dashMadreSeleccionada) {
+        sector.classList.add('active');
+    }
+
+    const titulo = document.createElement('div');
+    titulo.className = 'dash-mother-title';
+    titulo.textContent = nombreMadre;
+    sector.appendChild(titulo);
+    const contador = document.createElement('span');
+    contador.className = 'folder-count';
+    //contador.textContent = cantidadHijas;
+    // Add Icon by Leo Bravo for C2D[0812A]
+    contador.textContent = `${arbolVirtual[nombreMadre][0]?.icono || '📁'}|${cantidadHijas}`;
+    // El Patito Rebelde no tiene patitos: contador solo de su morral. by Llamita Encendida for C2D[2412B]    
+    if (nombreMadre !== DASH_FAVORITOS) sector.appendChild(contador);    
+    // Add by Ei2 & Chaman for C2D[0812B]
+    const contadorSenales = document.createElement('span');
+    contadorSenales.className = 'folder-count';
+    contadorSenales.textContent = `📡|${totalSenales}`;    
+    sector.appendChild(contadorSenales);
+
+    // Launcher for level 2
+    sector.addEventListener('click', () => {
+      document.getElementById('dashLevel2').scrollTop = 0; //Fix NOva DulceKAli Patitos en Linea del Primero al Ultimo en Orden for C2D[2012C]
+      // 3. Comandar Madre desde el Nivel 1 (renderDashGeckoBoard) by Ei2 for C2D[1812D<->M]      
+      // Fix de toggle de estado al encontrar el destino abierto by NOva DulceKAli for C2D[2012C] (SFF-M3: Super Fast Falcon Match3)
+      if (DashConnectionMamushka) {
+        // Patito Rebelde conectado by Llamita Encendida for C2D[2412B]
+        if (nombreMadre === DASH_FAVORITOS) {
+          apuntarDash(DASH_FAVORITOS);
+          if (!favoritesOpen) {
+            toggleFavorites();
+          } else {
+            const header = document.querySelector('.folder-header[onclick*="toggleFavorites"]');
+            if (header) {
+              header.focus();
+              header.scrollIntoView({ block: 'start', behavior: 'smooth' });
+            }
+            renderDashGeckoBoard(data);
+          }
+          return;
+        }
+        if (!openMotherFolders[nombreMadre]) {
+          toggleExploradorMadre(nombreMadre);
+        } else {
+          apuntarDash(nombreMadre);
+          //🖖 Engage! The Super Fast Falcon has entered the multiverse! ❤
+          const header = document.querySelector(`.folder-header[onclick*="${nombreMadre}"]`);
+          if (header) {
+            header.focus();
+            header.scrollIntoView({ block: 'start', behavior: 'smooth' });
+          }
+          // Navegación desde el Dash: no heredar el Patito que el Tree
+          // dejó open tras un [FF-TV]. El estado no se toca, solo la
+          // representación de este render. by Llamita Encendida for C2D[2012F]
+          dashRenderSinPatitoHeredado = true;
+          renderDashGeckoBoard(data);          
+        }
+        return;
+      }      
+      window.dashMadreSeleccionada = nombreMadre;
+      dash.querySelectorAll('.dash-mother').forEach(el => {
+          el.classList.remove('active');
+      });    
+      sector.classList.add('active');
+      // Nivel 2: las Madres muestran patitos, el rebelde sus señales.
+      // by Llamita Encendida for C2D[2412B]
+      if (nombreMadre === DASH_FAVORITOS) {
+        renderDashLevel2Favoritos();
+      } else {
+        renderDashLevel2(arbolVirtual[nombreMadre]);
+      }
+    });
+
+    dash.appendChild(sector);
+  });
+  
+  // Escribir los totales en las pastillas by Leo Bravo for C2D[0912A]
+  document.getElementById('totalGguiasCount').textContent = totalGguias;
+  document.getElementById('totalSignalsCount').textContent = totalSeñales;
+
+  // Fix by Ei2 for C2D[0812A] ESTE BLOQUE se ejecuta UNA sola vez después de pintar todas las Madres:
+  if (window.dashMadreSeleccionada &&
+      arbolVirtual[window.dashMadreSeleccionada]) {
+    // Nivel 2 según territorio: rebelde grafica señales, Madres patitos. by Llamita Encendida for C2D[2412B]    
+    if (window.dashMadreSeleccionada === DASH_FAVORITOS) {
+      renderDashLevel2Favoritos();
+    } else {
+      renderDashLevel2(arbolVirtual[window.dashMadreSeleccionada]);
+    }
+  } else {
+    window.dashMadreSeleccionada = null;
+    renderDashLevel2([]);
+  }
+}
+
+// -------------------------------------------------- //
+// ------------ DashGeckoBoard Level 2 -------------- //
+// -------------------------------------------------- //
+function renderDashLevel2(listas) {
+  const dash = document.getElementById('dashLevel2');
+  if (!dash) return;
+
+  // Consumir el aviso de navegación desde el Dash: vale solo para
+  // este render y se apaga acá, pase lo que pase.
+  // by Llamita Encendida for C2D[2012F]
+  const sinPatitoHeredado = dashRenderSinPatitoHeredado;
+  dashRenderSinPatitoHeredado = false;
+
+  dash.innerHTML = '';
+  
+  //4.1 Marcar y comandar Patito en el Nivel 2 (renderDashLevel2) by Ei2 for C2D[1812D<->M]
+  if (!listas || !listas.length) {
+    dash.style.display = 'none'; // 👈 NO-Exploración: no se ve Nivel 2
+    return;
+  }
+  dash.style.display = '';
+
+  const tema = TEMA_PROGRESO[progressThemeActual];
+  if (!tema) return;
+
+  const maxCanales = Math.max(
+    ...listas.map(lista => (lista.canales || []).length)
+  );
+
+  const longitudBarra = 24;
+
+  listas.forEach(lista => {
+    const cantidad = (lista.canales || []).length;
+    const proporcion = maxCanales > 0
+      ? Math.log(1 + cantidad) / Math.log(1 + maxCanales)
+      : 0;
+    const llenos = Math.round(proporcion * longitudBarra);
+    const vacios = longitudBarra - llenos;
+
+    const fila = document.createElement('div');
+    fila.className = 'dash-child';
+
+    //4.2 Marcar y comandar Patito en el Nivel 2 (renderDashLevel2) by Ei2 for C2D[1812D<->M]
+    // Tree → Dash: marcar el patito que el árbol ya tiene abierto        
+    if (DashConnectionMamushka && lista.open && !sinPatitoHeredado) {    // Fix by Llamita Encendida for C2D[2012F]
+      fila.classList.add('active');
+    }
+
+    // Selección de los Patitos de Mamá Pata by NOva DulceKAli for B6A[0612B]
+    //4.3 Marcar y comandar Patito en el Nivel 2 (renderDashLevel2) by Ei2 for C2D[1812D<->M]
+    // Dash → Tree: comandar el patito usando el índice real en data.lists
+    fila.addEventListener('click', () => {
+      if (DashConnectionMamushka) {
+        const idxReal = data.lists.indexOf(lista);
+        const nombreMadre = (lista.ruta && lista.ruta[0]) ? lista.ruta[0] : 'GeckoGuías Globales';
+        if (idxReal !== -1) toggleExploradorSub(idxReal, nombreMadre);        
+        return;
+      }
+      dash.querySelectorAll('.dash-child').forEach(el => el.classList.remove('active'));
+      fila.classList.add('active');
+    });
+
+    const titulo = document.createElement('div');
+    titulo.className = 'dash-child-title';
+    
+    // Add Icon by NOva DulceKAli for C2D[0812A]
+    titulo.textContent = `${lista.icono || '📁'} ${lista.nombre || 'GeckoGuía'}`;
+
+    const contador = document.createElement('span');
+    contador.className = 'folder-count';        
+    contador.textContent = cantidad;    
+
+    const barra = document.createElement('div');
+    barra.className = 'dash-child-progress';
+    barra.textContent =
+        tema.lleno.repeat(llenos) +
+        tema.vacio.repeat(vacios);
+
+    fila.appendChild(titulo);
+    fila.appendChild(contador);
+    fila.appendChild(barra);
+
+    dash.appendChild(fila);
+  });
+  
+  // Patito Seleccionado Exhibicionista by Ei2 & Chaman for C2D[1812D<->M]  
+  if (DashConnectionMamushka && !sinPatitoHeredado) {     // Fix by Llamita Encendida for C2D[2012F]
+    const activeChild = dash.querySelector('.dash-child.active');
+    if (activeChild) {
+      requestAnimationFrame(() => {
+        activeChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+
+}
+
+// -------------------------------------------------- //
+// ------ DashGeckoBoard Level 2: Patito Rebelde ---- //
+// -------------------------------------------------- //
+// El rebelde no tiene patitos: su Nivel 2 grafica las señales de su
+// morral. Desconectado solo marca, exploración pura.
+// Conectado dispara selectAndPlay idéntico al Tree, y la señal que
+// suena se marca sola. by Llamita Encendida for C2D[2412B]
+function renderDashLevel2Favoritos() {
+  const dash = document.getElementById('dashLevel2');
+  if (!dash) return;
+
+  dash.innerHTML = '';
+
+  if (!data.favorites || !data.favorites.length) {
+    dash.style.display = 'none'; // Morral vacío: no se ve Nivel 2
+    return;
+  }
+  dash.style.display = '';
+
+  data.favorites.forEach((canal, i) => {
+    const fila = document.createElement('div');
+    fila.className = 'dash-child';
+
+    // Solo conectado se marca sola la señal que está sonando.
+    if (DashConnectionMamushka && currentSelected?.type === 'fav' && currentSelected.chIdx === i) {
+      fila.classList.add('active');
+    }
+
+    fila.addEventListener('click', () => {
+      if (DashConnectionMamushka) {
+        selectAndPlay('fav', null, i, null);
+        return;
+      }
+      dash.querySelectorAll('.dash-child').forEach(el => el.classList.remove('active'));
+      fila.classList.add('active');
+    });
+
+    const titulo = document.createElement('div');
+    titulo.className = 'dash-child-title';
+    titulo.textContent = `📡|${canal.nombre || 'Señal'}`;
+
+    fila.appendChild(titulo);
+    dash.appendChild(fila);
+  });
+
+  // Señal activa exhibicionista, igual que el patito en Nivel 2.
+  if (DashConnectionMamushka) {
+    const activeChild = dash.querySelector('.dash-child.active');
+    if (activeChild) {
+      requestAnimationFrame(() => {
+        activeChild.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+  }
+}
+// #endregion
+// ---------------------------- Fin de DASHGECKOBOARD -------------------------------- //
+
+  
 // #region 🦎GeckoSecretPlace [GECKOARCADE:🕹️Gecko Arcade] 
 // ----------------------------------------------------------------------------------- //
 function selectArcade() {  
